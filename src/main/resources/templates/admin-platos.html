@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gestionar platos')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+<section class="seccion">
+    <div class="container">
+        <a class="btn btn-outline-vino mb-4" th:href="@{/admin/panel}">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver al panel
+        </a>
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Gestión de platos</h1>
+        <p class="text-muted mb-4">Administra la carta, los precios y la disponibilidad del restaurante.</p>
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4"><div class="card panel-estadistica h-100"><div class="card-body">
+                <p class="text-muted mb-2">Total de platos</p>
+                <h2 class="titulo mb-0" th:text="${#lists.size(platos)}">0</h2>
+            </div></div></div>
+            <div class="col-6 col-md-4"><div class="card panel-estadistica h-100"><div class="card-body">
+                <p class="text-muted mb-2">Disponibles</p>
+                <h2 class="titulo text-success mb-0" th:text="${disponibles}">0</h2>
+            </div></div></div>
+            <div class="col-6 col-md-4"><div class="card panel-estadistica h-100"><div class="card-body">
+                <p class="text-muted mb-2">No disponibles</p>
+                <h2 class="titulo text-danger mb-0" th:text="${noDisponibles}">0</h2>
+            </div></div></div>
+        </div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${exito != null}">
+            <span th:text="${exito}"></span><button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${error != null}">
+            <span th:text="${error}"></span><button class="btn-close" type="button" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="alert alert-warning" th:if="${#lists.isEmpty(categorias)}">
+            Primero registra una categoría. <a th:href="@{/admin/categorias}">Administrar categorías</a>.
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div class="flex-grow-1" style="max-width:380px">
+                <label for="buscarPlato" class="visually-hidden">Buscar por nombre o categoría</label>
+                <input id="buscarPlato" type="search" class="form-control" placeholder="Buscar por nombre o categoría…">
+            </div>
+            <button type="button" class="btn btn-reservar" data-bs-toggle="modal" data-bs-target="#nuevoPlato"
+                    th:disabled="${#lists.isEmpty(categorias)}">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Nuevo plato
+            </button>
+        </div>
+        <div class="alert alert-secondary" th:if="${#lists.isEmpty(platos)}">Todavía no hay platos registrados.</div>
+        <div class="table-responsive tabla-admin-contenedor" th:unless="${#lists.isEmpty(platos)}">
+            <table class="table align-middle tabla-admin" style="min-width:820px">
+                <thead><tr>
+                    <th class="text-center">N.º</th><th>Plato</th><th>Categoría</th>
+                    <th class="text-center">Precio</th><th class="text-center">Disponibilidad</th>
+                    <th class="text-center">Destacado</th><th class="text-center">Acciones</th>
+                </tr></thead>
+                <tbody id="filasPlatos">
+                <tr th:each="p, stat : ${platos}" class="fila-plato" th:attr="data-busqueda=|${p.nombre} ${p.categoria.etiqueta}|">
+                    <td class="text-center" th:text="${stat.count}">1</td>
+                    <td><div class="d-flex align-items-center gap-3">
+                        <img th:if="${@imagenesPlato.existe(p.imagen)}" th:src="@{/img/platos/{archivo}(archivo=${p.imagen})}"
+                             alt="" width="56" height="56" class="rounded" style="object-fit:cover" loading="lazy">
+                        <span class="fw-semibold" th:text="${p.nombre}">Plato</span>
+                    </div></td>
+                    <td th:text="${p.categoria.etiqueta}">Categoría</td>
+                    <td class="text-center text-nowrap" th:text="${'S/ ' + p.precio}">S/ 0</td>
+                    <td class="text-center"><span class="badge rounded-pill"
+                                                  th:classappend="${p.disponible ? 'bg-success-subtle text-success-emphasis' : 'bg-danger-subtle text-danger-emphasis'}"
+                                                  th:text="${p.disponible ? 'Disponible' : 'No disponible'}">Disponible</span></td>
+                    <td class="text-center" th:text="${p.destacado ? 'Sí' : 'No'}">No</td>
+                    <td class="text-center"><button type="button" class="btn btn-gestionar" data-bs-toggle="modal"
+                                                    th:attr="data-bs-target=|#plato-${p.id}|">Gestionar plato</button></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="alert alert-secondary mt-3" id="sinResultados" hidden>No se encontraron platos con esa búsqueda.</p>
+    </div>
+</section>
+
+<!-- Registrar un plato -->
+<div class="modal fade modal-gestion" id="nuevoPlato" tabindex="-1" aria-labelledby="nuevoPlatoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h4 titulo" id="nuevoPlatoTitulo">Nuevo plato</h2>
+            <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body p-4">
+            <form th:action="@{/admin/platos/registrar}" method="post">
+                <div class="mb-3"><label class="form-label" for="nuevoNombre">Nombre del plato</label>
+                    <input id="nuevoNombre" name="nombre" class="form-control" minlength="2" maxlength="80" required></div>
+                <div class="mb-3"><label class="form-label" for="nuevaDescripcion">Descripción</label>
+                    <textarea id="nuevaDescripcion" name="descripcion" class="form-control" rows="3" maxlength="255" required></textarea></div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6"><label class="form-label" for="nuevoPrecio">Precio (S/)</label>
+                        <input id="nuevoPrecio" name="precio" type="number" class="form-control" min="1" max="2147483647" step="1" required></div>
+                    <div class="col-6"><label class="form-label" for="nuevaCategoria">Categoría</label>
+                        <select id="nuevaCategoria" name="categoriaId" class="form-select" required>
+                            <option value="">Seleccionar</option><option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.etiqueta}"></option>
+                        </select></div>
+                </div>
+                <div class="mb-3"><label class="form-label" for="nuevaImagen">Archivo de imagen (opcional)</label>
+                    <select id="nuevaImagen" name="imagen" class="form-select">
+                        <option value="">Sin imagen</option>
+                        <option th:each="archivo : ${imagenes}" th:value="${archivo}" th:text="${archivo}"></option>
+                    </select></div>
+                <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="nuevoDisponible" name="disponible" value="true" checked>
+                    <label class="form-check-label" for="nuevoDisponible">Disponible en el menú</label></div>
+                <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="nuevoDestacado" name="destacado" value="true">
+                    <label class="form-check-label" for="nuevoDestacado">Mostrar como destacado</label></div>
+                <p class="small text-muted mb-3">Solo los platos disponibles pueden quedar destacados.</p>
+                <button type="submit" class="btn btn-reservar w-100">Registrar plato</button>
+            </form>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Cerrar ventana</button></div>
+    </div></div>
+</div>
+
+<!-- Gestionar un plato: editar, disponibilidad y eliminación -->
+<th:block th:each="p : ${platos}">
+    <div class="modal fade modal-gestion" th:id="|plato-${p.id}|" tabindex="-1" th:attr="aria-labelledby=|tituloPlato-${p.id}|" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title h4 titulo" th:id="|tituloPlato-${p.id}|">Gestionar plato</h2>
+                <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+            <div class="modal-body p-4">
+                <div class="gestion-datos mb-3"><strong th:text="${p.nombre}">Plato</strong><p class="mb-0 small" th:text="${p.categoria.etiqueta}">Categoría</p></div>
+                <form th:action="@{/admin/platos/{id}/editar(id=${p.id})}" method="post">
+                    <div class="mb-3"><label class="form-label" th:for="|nombre-${p.id}|">Nombre del plato</label>
+                        <input th:id="|nombre-${p.id}|" name="nombre" class="form-control" th:value="${p.nombre}" minlength="2" maxlength="80" required></div>
+                    <div class="mb-3"><label class="form-label" th:for="|descripcion-${p.id}|">Descripción</label>
+                        <textarea th:id="|descripcion-${p.id}|" name="descripcion" class="form-control" rows="3" maxlength="255" th:text="${p.descripcion}" required></textarea></div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6"><label class="form-label" th:for="|precio-${p.id}|">Precio (S/)</label>
+                            <input th:id="|precio-${p.id}|" name="precio" type="number" class="form-control" min="1" max="2147483647" step="1" th:value="${p.precio}" required></div>
+                        <div class="col-6"><label class="form-label" th:for="|categoria-${p.id}|">Categoría</label>
+                            <select th:id="|categoria-${p.id}|" name="categoriaId" class="form-select" required>
+                                <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.etiqueta}" th:selected="${c.id == p.categoria.id}"></option>
+                            </select></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label" th:for="|imagen-${p.id}|">Archivo de imagen (opcional)</label>
+                        <select th:id="|imagen-${p.id}|" name="imagen" class="form-select">
+                            <option value="">Sin imagen</option>
+                            <option th:if="${p.imagen != null and !imagenes.contains(p.imagen)}"
+                                    th:value="${p.imagen}" th:text="|${p.imagen} (archivo no disponible)|" selected></option>
+                            <option th:each="archivo : ${imagenes}" th:value="${archivo}" th:text="${archivo}"
+                                    th:selected="${archivo == p.imagen}"></option>
+                        </select></div>
+                    <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" th:id="|disponible-${p.id}|" name="disponible" value="true" th:checked="${p.disponible}">
+                        <label class="form-check-label" th:for="|disponible-${p.id}|">Disponible en el menú</label></div>
+                    <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" th:id="|destacado-${p.id}|" name="destacado" value="true" th:checked="${p.destacado}">
+                        <label class="form-check-label" th:for="|destacado-${p.id}|">Mostrar como destacado</label></div>
+                    <p class="small text-muted mb-3">Desactivar un plato lo oculta del menú y lo retira de destacados sin borrar el registro.</p>
+                    <button type="submit" class="btn btn-reservar w-100">Guardar cambios</button>
+                </form>
+                <hr class="my-4">
+                <form th:action="@{/admin/platos/{id}/eliminar(id=${p.id})}" method="post"
+                      onsubmit="return confirm('¿Eliminar definitivamente este plato? Para ocultarlo temporalmente, desactiva su disponibilidad.');">
+                    <button type="submit" class="gestion-opcion opcion-eliminar"><strong>Eliminar definitivamente</strong><small>Borrar el registro del plato de MySQL.</small></button>
+                </form>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Cerrar ventana</button></div>
+        </div></div>
+    </div>
+</th:block>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+    const buscador = document.getElementById('buscarPlato');
+    const filas = document.querySelectorAll('.fila-plato');
+    const sinResultados = document.getElementById('sinResultados');
+    const normalizar = texto => texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    buscador.addEventListener('input', () => {
+        const texto = normalizar(buscador.value.trim());
+        let visibles = 0;
+        filas.forEach(fila => {
+            const coincide = normalizar(fila.dataset.busqueda).includes(texto);
+            fila.hidden = !coincide;
+            if (coincide) visibles++;
+        });
+        sinResultados.hidden = filas.length === 0 || visibles > 0;
+    });
+</script>
+</body>
+</html>

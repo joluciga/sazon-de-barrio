@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel administrativo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+
+<main class="panel-admin panel-resumen">
+    <div class="container">
+        <header class="panel-encabezado">
+            <div>
+                <h1 class="titulo">Panel administrativo</h1>
+                <p>Consulta las reservas y gestiona la carta y las mesas.</p>
+            </div>
+            <div class="panel-acciones">
+                <a class="btn btn-accion-reserva btn-accion-reserva-descarga" th:href="@{/reservas/lista.csv}">
+                    <i class="bi bi-download" aria-hidden="true"></i> Descargar CSV
+                </a>
+                <a class="btn btn-accion-reserva btn-accion-reserva-principal" th:href="@{/reservas/lista}">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i> Ver reservas
+                </a>
+            </div>
+        </header>
+
+        <nav class="panel-indicadores" aria-label="Indicadores del restaurante">
+            <a class="panel-indicador indicador-reservas" th:href="@{/reservas/lista}">
+                <span class="panel-indicador-icono"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
+                <span class="panel-indicador-dato">
+                    <span>Total de reservas</span>
+                    <strong th:text="${totalReservas}">0</strong>
+                </span>
+                <i class="bi bi-arrow-up-right panel-indicador-flecha" aria-hidden="true"></i>
+            </a>
+            <a class="panel-indicador indicador-pendientes" th:href="@{/reservas/lista(estado='PENDIENTE')}">
+                <span class="panel-indicador-icono"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+                <span class="panel-indicador-dato">
+                    <span>Pendientes</span>
+                    <strong th:text="${pendientes}">0</strong>
+                </span>
+                <i class="bi bi-arrow-up-right panel-indicador-flecha" aria-hidden="true"></i>
+            </a>
+            <a class="panel-indicador indicador-platos" th:href="@{/admin/platos}">
+                <span class="panel-indicador-icono"><i class="bi bi-egg-fried" aria-hidden="true"></i></span>
+                <span class="panel-indicador-dato">
+                    <span>Platos registrados</span>
+                    <strong th:text="${totalPlatos}">0</strong>
+                </span>
+                <i class="bi bi-arrow-up-right panel-indicador-flecha" aria-hidden="true"></i>
+            </a>
+            <a class="panel-indicador indicador-usuarios" th:href="@{/admin/usuarios}">
+                <span class="panel-indicador-icono"><i class="bi bi-people" aria-hidden="true"></i></span>
+                <span class="panel-indicador-dato">
+                    <span>Usuarios registrados</span>
+                    <strong th:text="${totalUsuarios}">0</strong>
+                </span>
+                <i class="bi bi-arrow-up-right panel-indicador-flecha" aria-hidden="true"></i>
+            </a>
+        </nav>
+
+        <div class="panel-analitica">
+            <section class="panel-grafico" aria-labelledby="titulo-estados">
+                <div class="panel-grafico-cabecera">
+                    <div>
+                        <h2 class="titulo" id="titulo-estados">Reservas por estado</h2>
+                        <p>Todas las reservas registradas</p>
+                    </div>
+                </div>
+                <div class="panel-distribucion">
+                    <div class="panel-anillo" th:style="|--panel-anillo: ${anilloReservas}|" aria-hidden="true">
+                        <div class="panel-anillo-centro">
+                            <strong th:text="${totalReservas}">0</strong>
+                            <span>reservas</span>
+                        </div>
+                    </div>
+                    <ul class="panel-leyenda list-unstyled mb-0">
+                        <li th:each="dato : ${estadosReserva}">
+                            <a th:href="@{/reservas/lista(estado=${dato.estado()})}"
+                               th:classappend="|estado-${dato.tono()}|">
+                                <span class="panel-leyenda-punto" aria-hidden="true"></span>
+                                <span th:text="${dato.etiqueta()}">Pendientes</span>
+                                <strong th:text="${dato.cantidad()}">0</strong>
+                                <span class="panel-leyenda-porcentaje" th:text="|${dato.porcentaje()} %|">0 %</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section class="panel-grafico" aria-labelledby="titulo-semana">
+                <div class="panel-grafico-cabecera">
+                    <div>
+                        <h2 class="titulo" id="titulo-semana">Confirmadas por día</h2>
+                        <p>Desde hoy hasta los próximos seis días</p>
+                    </div>
+                    <p class="panel-semana-total">
+                        <strong th:text="${confirmadasSemana}">0</strong>
+                        <span th:text="${confirmadasSemana == 1 ? 'confirmada' : 'confirmadas'}">confirmadas</span>
+                    </p>
+                </div>
+                <div class="panel-semana">
+                    <div class="panel-semana-eje" aria-hidden="true">
+                        <span th:each="marca : ${escalaSemana}" th:text="${marca}">0</span>
+                    </div>
+                    <ul class="panel-semana-columnas list-unstyled mb-0">
+                        <li th:each="dia, indice : ${semanaReservas}">
+                            <a th:href="@{/reservas/lista(estado='CONFIRMADA',desde=${dia.fecha()},hasta=${dia.fecha()})}"
+                               th:style="|--panel-altura: ${dia.altura()}|"
+                               th:attr="aria-label=|${#temporals.format(dia.fecha(), 'dd/MM/yyyy')}, ${dia.cantidad()} reservas confirmadas|">
+                                <span class="panel-semana-pista" aria-hidden="true">
+                                    <span class="panel-semana-barra" th:if="${dia.cantidad() > 0}"></span>
+                                    <span class="panel-semana-valor" th:classappend="${dia.cantidad() == 0} ? 'panel-semana-cero'"
+                                          th:text="${dia.cantidad()}">0</span>
+                                </span>
+                                <span class="panel-semana-dia" th:text="${indice.first ? 'Hoy' : dia.nombreDia()}">Lun</span>
+                                <span class="panel-semana-fecha" th:text="${#temporals.format(dia.fecha(), 'dd/MM')}">02/12</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel-modulos" aria-labelledby="titulo-modulos">
+            <h2 class="titulo" id="titulo-modulos">Gestión del restaurante</h2>
+            <div class="panel-modulos-lista">
+                <a th:href="@{/admin/mesas}" class="panel-acceso">
+                    <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+                    <span>Mesas</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a th:href="@{/admin/mesas/disponibilidad}" class="panel-acceso">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                    <span>Disponibilidad</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a th:href="@{/admin/platos}" class="panel-acceso">
+                    <i class="bi bi-egg-fried" aria-hidden="true"></i>
+                    <span>Platos</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a th:href="@{/admin/categorias}" class="panel-acceso">
+                    <i class="bi bi-grid" aria-hidden="true"></i>
+                    <span>Categorías</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a th:href="@{/admin/usuarios}" class="panel-acceso">
+                    <i class="bi bi-people" aria-hidden="true"></i>
+                    <span>Usuarios</span><i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/target/
+/.idea/
+/.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+/application-local.properties
+/src/main/resources/application-local.properties
+*.log
+*.csv
+*.sql.bak
+*.dump

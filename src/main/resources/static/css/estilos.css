@@ -1,0 +1,1013 @@
+/* Identidad visual de Sazón de Barrio (continúa la maqueta del Avance 1) */
+:root {
+    --vino: #3b1f2b;
+    --vino-claro: #4d2a38;
+    --dorado: #c8a040;
+    --naranja: #d9742e;
+    --crema: #faf5ec;
+    --beige: #f0e5d3;
+    --verde: #7a9a74;
+    --texto: #2b1a22;
+}
+
+body {
+    font-family: 'Work Sans', system-ui, sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+}
+
+.titulo, .marca { font-family: 'Fraunces', Georgia, serif; font-weight: 700; color: var(--vino); }
+.hero .titulo { color: var(--crema); }
+.hero .titulo em { color: var(--dorado); }
+
+/* ---------- Navbar ---------- */
+.navbar-sazon { background: var(--vino); }
+.navbar-sazon .marca { color: var(--crema); font-size: 1.5rem; }
+.marca span { color: var(--dorado); }
+.navbar-sazon .nav-link { color: #f0e5d3; font-weight: 500; }
+.navbar-sazon .nav-link:hover, .navbar-sazon .nav-link.active { color: var(--dorado); }
+.navbar-sazon .navbar-toggler { border-color: rgba(250, 245, 236, .5); }
+.navbar-sazon .navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Botones ---------- */
+.btn-reservar { background: var(--naranja); color: #fff; font-weight: 600; border: 0; }
+.btn-reservar:hover { background: #bf6325; color: #fff; }
+.btn-dorado { background: var(--dorado); color: var(--vino); font-weight: 600; border: 0; }
+.btn-dorado:hover { background: #b38d33; color: var(--vino); }
+.btn-outline-crema { border: 1px solid var(--crema); color: var(--crema); font-weight: 600; }
+.btn-outline-crema:hover { background: var(--crema); color: var(--vino); }
+.btn-outline-vino { border: 1px solid var(--vino); color: var(--vino); font-weight: 500; }
+.btn-outline-vino:hover { background: var(--vino); color: var(--crema); }
+
+/* ---------- Hero ---------- */
+.hero {
+    background-color: var(--vino);
+    background-image:
+        conic-gradient(var(--vino-claro) 25%, transparent 25% 50%, var(--vino-claro) 50% 75%, transparent 75%);
+    background-size: 48px 48px;
+    padding: 5rem 0;
+}
+.hero-texto { color: #f0e5d3; max-width: 34rem; }
+
+.portada {
+    background-image: radial-gradient(ellipse at 85% 30%, #6b392e, transparent 60%);
+    background-size: auto;
+}
+.portada .titulo { line-height: 1.07; text-wrap: balance; }
+.portada-horario { color: var(--beige); font-size: .9rem; }
+.portada-foto { position: relative; margin-inline-start: clamp(0rem, 3vw, 3rem); }
+.portada-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 3rem #1f1019a6;
+}
+.portada-foto figcaption {
+    position: absolute;
+    inset: auto 1rem 1rem auto;
+    max-width: calc(100% - 2rem);
+    padding: .5rem .8rem;
+    border-radius: .4rem;
+    background-color: var(--crema);
+    color: var(--vino);
+    font-weight: 600;
+}
+
+.etiqueta { color: var(--naranja); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 4rem 0; }
+.seccion-beige { background: var(--beige); }
+.linea-acento { width: 3rem; height: 3px; background: var(--naranja); margin-bottom: 1rem; }
+.cita { border-left: 4px solid var(--verde); padding-left: 1rem; color: var(--verde); font-family: 'Fraunces', serif; font-style: italic; font-size: 1.15rem; }
+
+/* ---------- Menú ---------- */
+.pestanas .nav-link { color: var(--vino); font-weight: 600; }
+.pestanas .nav-link.active { background: var(--naranja); color: #fff; }
+.card.plato { border: 0; border-radius: .4rem; overflow: hidden; box-shadow: 0 .1rem .4rem rgba(59, 31, 43, .08); transition: transform .15s; }
+.card.plato:hover { transform: translateY(-3px); }
+.foto-plato {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+.foto-plato[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .card.plato { transition: none; }
+    .card.plato:hover { transform: none; }
+}
+.precio { color: var(--naranja); font-family: 'Fraunces', serif; font-weight: 700; }
+
+/* ---------- Formularios / tarjetas ---------- */
+.formulario .form-control:focus { border-color: var(--naranja); box-shadow: 0 0 0 .2rem rgba(217, 116, 46, .2); }
+.tarjeta-info { border: 0; background: #fff; box-shadow: 0 .1rem .5rem rgba(59, 31, 43, .08); }
+.modal-content { background: var(--crema); border: 0; }
+.accordion-button:not(.collapsed) { background: var(--beige); color: var(--vino); }
+.tabla-sazon thead { background: var(--vino); color: var(--crema); }
+
+/* ---------- Footer ---------- */
+.footer-sazon { background: var(--vino); color: #f0e5d3; padding: 3rem 0 1.5rem; }
+.footer-sazon a { color: var(--dorado); }
+.footer-sazon hr { border-color: rgba(250, 245, 236, .25); }
+.footer-sazon .marca { color: var(--crema); }
+
+@media (max-width: 575.98px) {
+    .hero { padding: 3rem 0; }
+    .seccion { padding: 2.5rem 0; }
+}
+
+/* ===== Estilos del menú Mi cuenta ===== */
+
+.navbar-sazon .nav-link.dropdown-toggle,
+.navbar-sazon .nav-link.dropdown-toggle:focus,
+.navbar-sazon .nav-link.dropdown-toggle.show {
+    color: #f8f3ea !important;
+    font-weight: 500;
+}
+
+/* Color al pasar el cursor */
+.navbar-sazon .nav-link.dropdown-toggle:hover {
+    color: #d4a843 !important;
+}
+
+/* ==========================================
+   DISEÑO DEL MÓDULO DE RESERVAS
+   ========================================== */
+
+.tabla-admin-contenedor {
+    background: #ffffff;
+    border: 1px solid #e9e2d8;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(56, 30, 41, 0.07);
+    overflow-x: auto;
+}
+
+.tabla-admin {
+    width: 100%;
+    min-width: 1080px;
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+/* Encabezados */
+
+.tabla-admin thead th {
+    background: #381e29;
+    color: #ffffff;
+    padding: 16px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+    border: none;
+    white-space: nowrap;
+}
+
+/* Filas y celdas */
+
+.tabla-admin tbody td {
+    padding: 14px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eee8e0;
+}
+
+.tabla-admin tbody tr:nth-child(even) > td {
+    background: #faf7f2;
+}
+
+.tabla-admin tbody tr:hover > td {
+    background: #f2ebe1;
+    transition: background 0.2s ease;
+}
+
+/* Código de reserva */
+
+.codigo-reserva {
+    color: #381e29;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Nombre y comentarios */
+
+.nombre-reserva {
+    min-width: 130px;
+    overflow-wrap: anywhere;
+}
+
+.comentario-reserva {
+    min-width: 100px;
+    max-width: 170px;
+    overflow-wrap: anywhere;
+}
+
+/* Estados */
+
+.estado-reserva {
+    display: inline-block;
+    min-width: 96px;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.estado-pendiente {
+    background: #fff0c2;
+    color: #805a00;
+}
+
+.estado-confirmada {
+    background: #d8f0e1;
+    color: #146c43;
+}
+
+.estado-cancelada {
+    background: #fbe0e3;
+    color: #b02a37;
+}
+
+/* Distribución de acciones: dos columnas */
+
+.tabla-admin .acciones-reserva {
+    display: grid !important;
+    grid-template-columns: repeat(2, 86px);
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 178px;
+    max-width: none;
+    margin: 0 auto;
+}
+
+.tabla-admin .acciones-reserva form {
+    width: 100%;
+    margin: 0;
+}
+
+.tabla-admin .acciones-reserva .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 6px;
+}
+
+/* Posiciones fijas de los botones */
+
+.accion-confirmar {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.accion-cancelar {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.accion-editar {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.accion-eliminar {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+/* Centrar eliminar cuando es la única acción */
+
+.acciones-reserva > .accion-eliminar:only-child {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 86px;
+    justify-self: center;
+}
+
+/* Centrar encabezados y valores */
+
+.tabla-admin th.text-center,
+.tabla-admin td.text-center {
+    text-align: center !important;
+}
+
+/* Tarjetas estadísticas */
+
+.estadistica-reserva {
+    border: 1px solid #eee5db !important;
+    border-radius: 12px !important;
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.estadistica-reserva:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(56, 30, 41, 0.10)
+    !important;
+}
+
+/* ==========================================
+   MEJORAR LEGIBILIDAD DE RESERVAS
+   ========================================== */
+
+/* Tamaño general de la tabla */
+.tabla-admin {
+    font-size: 15px;
+    min-width: 1150px;
+}
+
+/* Encabezados */
+.tabla-admin thead th {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 15px 10px;
+}
+
+/* Contenido de las filas */
+.tabla-admin tbody td {
+    font-size: 15px;
+    padding: 12px 10px;
+    line-height: 1.5;
+}
+
+/* Código de reserva */
+.tabla-admin .codigo-reserva {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Estados */
+.tabla-admin .estado-reserva {
+    font-size: 12px;
+    min-width: 110px;
+    padding: 8px 12px;
+}
+
+/* Distribución de botones */
+.tabla-admin .acciones-reserva {
+    grid-template-columns: repeat(2, 95px);
+    width: 196px;
+    gap: 6px;
+}
+
+/* Tamaño de los botones */
+.tabla-admin .acciones-reserva .btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 5px;
+}
+
+/* Botón eliminar en reservas canceladas */
+.tabla-admin .acciones-reserva > .accion-eliminar:only-child {
+    width: 95px;
+}
+
+/* Ancho del módulo administrativo */
+.seccion:has(.tabla-admin) > .container {
+    max-width: 96%;
+}
+
+/* ==========================================
+   NUEVA INTERFAZ DE GESTIÓN DE RESERVAS
+   ========================================== */
+
+/* Ancho de la administración */
+
+.admin-reservas > .container {
+    max-width: 96%;
+}
+
+/* Tabla más compacta */
+
+.admin-reservas .tabla-admin {
+    font-size: 15px;
+    min-width: 1100px;
+}
+
+.admin-reservas .tabla-admin tbody td {
+    padding: 18px 10px;
+    vertical-align: middle;
+}
+
+.admin-reservas .tabla-admin thead th {
+    font-size: 14px;
+}
+
+/* Botón principal de gestión */
+
+.btn-gestionar {
+    background: #381e29;
+    color: #ffffff;
+    border: 1px solid #381e29;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.btn-gestionar:hover,
+.btn-gestionar:focus-visible {
+    background: #593344;
+    color: #ffffff;
+    border-color: #593344;
+}
+
+/* Ventana de gestión */
+
+.modal-gestion .modal-dialog {
+    max-width: 530px;
+}
+
+.modal-gestion .modal-content {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    background: #ffffff;
+}
+
+/* Encabezado granate */
+
+.modal-gestion .modal-header {
+    background: #381e29;
+    color: #ffffff;
+    padding: 20px 24px;
+}
+
+.modal-gestion .modal-header .titulo {
+    color: #ffffff;
+}
+
+.modal-gestion .modal-header p {
+    color: #e6c477;
+}
+
+.modal-gestion .modal-body {
+    font-size: 15px;
+}
+
+/* Información de la reserva */
+
+.gestion-datos {
+    background: #f8f3ea;
+    border: 1px solid #eee5d8;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.gestion-datos p {
+    margin-bottom: 7px;
+    line-height: 1.5;
+}
+
+/* Opciones de gestión */
+
+.gestion-opcion {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    text-decoration: none;
+    font-family: inherit;
+    transition: background-color 0.2s ease;
+}
+
+.gestion-opcion strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.gestion-opcion small {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Confirmar: acción principal */
+
+.opcion-confirmar {
+    background: #198754;
+    color: #ffffff;
+}
+
+.opcion-confirmar:hover {
+    background: #146c43;
+    color: #ffffff;
+}
+
+/* Editar: acción neutral */
+
+.opcion-editar {
+    background: #ffffff;
+    border-color: #ded5d9;
+    color: #381e29;
+}
+
+.opcion-editar:hover {
+    background: #f3edf0;
+    color: #381e29;
+}
+
+/* Cancelar: advertencia */
+
+.opcion-cancelar {
+    background: #fff9e8;
+    border-color: #ead49c;
+    color: #805a00;
+}
+
+.opcion-cancelar:hover {
+    background: #fff0c2;
+    color: #805a00;
+}
+
+/* Eliminar: operación irreversible */
+
+.opcion-eliminar {
+    background: #ffffff;
+    border-color: #e6b6bb;
+    color: #b02a37;
+}
+
+.opcion-eliminar:hover {
+    background: #fbe0e3;
+    color: #b02a37;
+}
+
+/* Pie de la ventana */
+
+.modal-gestion .modal-footer {
+    background: #faf8f5;
+    padding: 15px 24px;
+}
+
+
+
+/* ==========================================
+   PANEL ADMINISTRATIVO GENERAL
+   ========================================== */
+
+.panel-bienvenida {
+    background: #381e29;
+    color: #f8f3ea;
+    padding: 35px;
+    border-radius: 14px;
+}
+
+.panel-bienvenida .titulo {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.panel-etiqueta {
+    color: #d4aa49;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Tarjetas estadísticas */
+
+.panel-estadistica {
+    background: #ffffff;
+    border: 1px solid #eae2d8;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(56, 30, 41, 0.06);
+}
+
+.panel-estadistica .card-body {
+    padding: 22px;
+}
+
+.panel-estadistica h2 {
+    font-size: 34px;
+}
+
+.panel-estadistica p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Tarjetas de los módulos */
+
+.panel-modulo {
+    border: 1px solid #eae2d8;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(56, 30, 41, 0.06);
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.panel-modulo .card-body {
+    padding: 24px;
+}
+
+.panel-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(56, 30, 41, 0.12);
+}
+
+/* Iconos administrativos */
+
+.panel-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: #f3e9df;
+    color: #381e29;
+    border-radius: 12px;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.panel-modulo p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.panel-modulo .btn {
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: normal;
+}
+
+@media (max-width: 576px) {
+
+    .panel-bienvenida {
+        padding: 22px;
+    }
+
+    .panel-bienvenida .titulo {
+        font-size: 28px;
+    }
+
+    .panel-estadistica .card-body {
+        padding: 15px;
+    }
+}
+
+/* ===== Corregir botones de navegación ===== */
+
+.navbar-sazon .btn-reservar,
+.navbar-sazon .btn-reservar:focus,
+.navbar-sazon .btn-reservar:active,
+.navbar-sazon .btn-reservar.active,
+.navbar-sazon .btn-reservar:visited {
+    background-color: #d9782d !important;
+    color: #ffffff !important;
+    border-color: #d9782d !important;
+}
+
+/* Efecto al pasar el cursor */
+
+.navbar-sazon .btn-reservar:hover {
+    background-color: #bd6220 !important;
+    color: #ffffff !important;
+    border-color: #bd6220 !important;
+}
+
+/* Resumen administrativo */
+.panel-resumen {
+    --panel-superficie: #fffdfa;
+    --panel-borde: #e9e0d8;
+    --panel-texto-suave: #6e5d64;
+    --panel-pista: #eee7e0;
+    --panel-pendiente: #bb741e;
+    --panel-confirmada: #34775f;
+    --panel-cancelada: #ac5165;
+    --panel-finalizada: #44678d;
+    min-height: 70vh;
+    padding: clamp(1.6rem, 3.5vw, 3rem) 0 3.5rem;
+    background: #f7f2ec;
+}
+.panel-resumen .panel-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem 1.5rem;
+    margin-bottom: 1.4rem;
+}
+.panel-resumen .panel-encabezado h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -.035em;
+    margin-bottom: .3rem;
+}
+.panel-resumen .panel-encabezado p,
+.panel-resumen .panel-grafico-cabecera p { margin: 0; color: var(--panel-texto-suave); }
+.panel-resumen .panel-acciones { display: flex; flex-wrap: wrap; gap: .55rem; }
+.btn.btn-accion-reserva {
+    --bs-btn-color: var(--accion-texto);
+    --bs-btn-bg: var(--accion-fondo);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--accion-texto);
+    --bs-btn-hover-bg: var(--accion-hover);
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-color: var(--accion-texto);
+    --bs-btn-active-bg: var(--accion-activo);
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-border-radius: .8rem;
+    --bs-btn-font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: .45rem .8rem;
+    box-shadow: var(--accion-sombra);
+    transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.btn-accion-reserva-descarga {
+    --accion-texto: #58384d;
+    --accion-fondo: #f0e5ed;
+    --accion-hover: #e9dbe5;
+    --accion-activo: #e3d2df;
+    --accion-icono: #e7d7e4;
+    --accion-sombra: 0 2px 5px #512a4118;
+    --accion-sombra-hover: 0 6px 12px #512a4128;
+    --accion-icono-movimiento: translateY(2px);
+}
+.btn-accion-reserva-principal {
+    --accion-texto: #fff;
+    --accion-fondo: #62374f;
+    --accion-hover: #552c43;
+    --accion-activo: #472338;
+    --accion-icono: #ffffff25;
+    --accion-sombra: 0 3px 7px #512a4130;
+    --accion-sombra-hover: 0 7px 14px #512a4145;
+    --accion-icono-movimiento: translateX(2px);
+}
+.btn-accion-reserva .bi {
+    display: inline-grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: .42rem;
+    background: var(--accion-icono);
+    font-size: .82rem;
+    line-height: 1;
+    transition: transform .18s ease;
+}
+.btn.btn-accion-reserva:focus-visible {
+    outline: 2px solid #86546f;
+    outline-offset: 3px;
+    box-shadow: var(--accion-sombra-hover);
+}
+@media (hover: hover) {
+    .btn.btn-accion-reserva:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--accion-sombra-hover);
+    }
+    .btn-accion-reserva:hover .bi { transform: var(--accion-icono-movimiento); }
+}
+.btn.btn-accion-reserva:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 3px #512a4120;
+}
+@media (prefers-reduced-motion: reduce) {
+    .btn.btn-accion-reserva,
+    .btn-accion-reserva .bi { transition: none; }
+    .btn.btn-accion-reserva:hover,
+    .btn.btn-accion-reserva:active,
+    .btn-accion-reserva:hover .bi { transform: none; }
+}
+.panel-resumen .panel-indicadores,
+.panel-resumen .panel-analitica,
+.panel-resumen .panel-modulos-lista { display: grid; gap: .85rem; }
+.panel-resumen .panel-indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 1.15rem;
+}
+.panel-resumen .panel-analitica { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1rem; }
+.panel-resumen .panel-modulos-lista { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.panel-resumen .panel-indicador,
+.panel-resumen .panel-grafico,
+.panel-resumen .panel-acceso {
+    background: var(--panel-superficie);
+    border: 1px solid var(--panel-borde);
+    border-radius: .9rem;
+    box-shadow: 0 3px 10px #3b1f2b08;
+    min-width: 0;
+}
+.panel-resumen .panel-indicador,
+.panel-resumen .panel-acceso {
+    color: var(--vino);
+    text-decoration: none;
+    transition: border-color .18s, background-color .18s;
+}
+.panel-resumen .panel-indicador:hover,
+.panel-resumen .panel-acceso:hover { border-color: #b58395; background: #fff; }
+.panel-resumen .panel-indicador {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .75rem;
+    align-items: center;
+    min-height: 6.2rem;
+    padding: .95rem;
+}
+.panel-resumen .panel-indicador-icono {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .7rem;
+    background: var(--panel-icono-fondo);
+    color: var(--panel-icono-color);
+    font-size: 1.15rem;
+}
+.panel-resumen .indicador-reservas { --panel-icono-fondo: #f2e7ed; --panel-icono-color: #783f59; }
+.panel-resumen .indicador-pendientes { --panel-icono-fondo: #faf0dc; --panel-icono-color: #8e5815; }
+.panel-resumen .indicador-platos { --panel-icono-fondo: #e4f1e9; --panel-icono-color: #2f6b54; }
+.panel-resumen .indicador-usuarios { --panel-icono-fondo: #e8eff7; --panel-icono-color: #3d6188; }
+.panel-resumen .panel-indicador-dato { display: grid; gap: .13rem; line-height: 1.2; }
+.panel-resumen .panel-indicador-dato span { color: var(--panel-texto-suave); font-size: .8rem; }
+.panel-resumen .panel-indicador-dato strong {
+    font-size: 1.72rem;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+}
+.panel-resumen .panel-indicador-flecha { color: #806772; font-size: .72rem; align-self: start; }
+.panel-resumen .panel-grafico { padding: clamp(.95rem, 2.1vw, 1.4rem); }
+.panel-resumen .panel-grafico-cabecera { display: flex; justify-content: space-between; align-items: start; gap: .5rem; }
+.panel-resumen .panel-grafico-cabecera h2,
+.panel-resumen .panel-modulos h2 { font-size: 1.33rem; margin-bottom: .24rem; }
+.panel-resumen .panel-grafico-cabecera p { font-size: .83rem; }
+.panel-resumen .panel-distribucion {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+    gap: clamp(.85rem, 2vw, 1.55rem);
+    align-items: center;
+    margin-top: 1.7rem;
+}
+.panel-resumen .panel-anillo {
+    display: grid;
+    place-items: center;
+    width: min(100%, 10.7rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin-inline: auto;
+    background: var(--panel-anillo, var(--panel-pista));
+}
+.panel-resumen .panel-anillo-centro {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--panel-superficie);
+    line-height: 1.1;
+}
+.panel-resumen .panel-anillo-centro strong {
+    color: var(--vino);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-variant-numeric: tabular-nums;
+}
+.panel-resumen .panel-anillo-centro span { color: var(--panel-texto-suave); font-size: .75rem; margin-top: .25rem; }
+.panel-resumen .panel-leyenda li + li { border-top: 1px solid var(--panel-borde); }
+.panel-resumen .panel-leyenda a {
+    display: grid;
+    grid-template-columns: .55rem minmax(0, 1fr) auto minmax(2.35rem, auto);
+    align-items: center;
+    gap: .45rem;
+    padding: .62rem .2rem;
+    color: var(--vino);
+    text-decoration: none;
+    font-size: .83rem;
+    font-variant-numeric: tabular-nums;
+}
+.panel-resumen .panel-leyenda a:hover { background: #f6eee9; }
+.panel-resumen .panel-leyenda .estado-pendiente { --panel-estado: var(--panel-pendiente); background: transparent; }
+.panel-resumen .panel-leyenda .estado-confirmada { --panel-estado: var(--panel-confirmada); background: transparent; }
+.panel-resumen .panel-leyenda .estado-cancelada { --panel-estado: var(--panel-cancelada); background: transparent; }
+.panel-resumen .panel-leyenda .estado-finalizada { --panel-estado: var(--panel-finalizada); background: transparent; }
+.panel-resumen .panel-leyenda-punto { width: .55rem; height: .55rem; border-radius: 50%; background: var(--panel-estado); }
+.panel-resumen .panel-leyenda-porcentaje { color: var(--panel-texto-suave); text-align: right; font-size: .73rem; }
+.panel-resumen .panel-grafico-cabecera .panel-semana-total {
+    padding: .35rem .58rem;
+    border-radius: .45rem;
+    background: #e8f1eb;
+    color: #265942;
+    font-size: .76rem;
+    white-space: nowrap;
+}
+.panel-resumen .panel-semana {
+    --panel-altura-semana: 8.15rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(1rem, auto) minmax(0, 1fr);
+    gap: .45rem;
+    margin-top: 1.8rem;
+}
+.panel-resumen .panel-semana-eje {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--panel-altura-semana);
+    padding-right: .2rem;
+    text-align: right;
+    color: var(--panel-texto-suave);
+    font-size: .7rem;
+    line-height: 1;
+    transform: translateY(-.33rem);
+}
+.panel-resumen .panel-semana-columnas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .2rem;
+}
+.panel-resumen .panel-semana-columnas::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--panel-altura-semana);
+    border-bottom: 1px solid #d8ccc3;
+    background: repeating-linear-gradient(to bottom, var(--panel-borde) 0 1px, transparent 1px calc(100% / 3));
+    pointer-events: none;
+}
+.panel-resumen .panel-semana-columnas a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    grid-template-rows: var(--panel-altura-semana) auto auto;
+    color: var(--vino);
+    text-decoration: none;
+    border-radius: .4rem;
+    font-variant-numeric: tabular-nums;
+}
+.panel-resumen .panel-semana-columnas a:hover { background: #e9f1ec99; }
+.panel-resumen .panel-semana-pista { position: relative; width: 100%; }
+.panel-resumen .panel-semana-barra {
+    position: absolute;
+    bottom: 0;
+    left: 26%;
+    width: 48%;
+    height: var(--panel-altura);
+    border-radius: .3rem .3rem 0 0;
+    background: var(--panel-confirmada);
+}
+.panel-resumen .panel-semana-valor {
+    position: absolute;
+    bottom: calc(var(--panel-altura) + .18rem);
+    width: 100%;
+    text-align: center;
+    font-size: .74rem;
+    font-weight: 700;
+    color: #285c47;
+}
+.panel-resumen .panel-semana-cero { color: var(--panel-texto-suave); font-weight: 400; }
+.panel-resumen .panel-semana-dia { margin-top: .35rem; font-size: .77rem; font-weight: 700; text-transform: capitalize; }
+.panel-resumen .panel-semana-fecha { font-size: .67rem; color: var(--panel-texto-suave); }
+.panel-resumen .panel-modulos { margin-top: 1.45rem; }
+.panel-resumen .panel-modulos h2 { margin-bottom: .65rem; }
+.panel-resumen .panel-acceso {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+    padding: .78rem .7rem;
+    font-size: .84rem;
+    font-weight: 600;
+}
+.panel-resumen .panel-acceso i:first-child { font-size: 1rem; color: #87536b; }
+.panel-resumen .panel-acceso i:last-child { font-size: .67rem; color: #806772; }
+.panel-resumen a:focus-visible { outline: 2px solid #87536b; outline-offset: 3px; }
+
+@media (max-width: 991.98px) {
+    .panel-resumen .panel-analitica { grid-template-columns: minmax(0, 1fr); }
+    .panel-resumen .panel-distribucion { grid-template-columns: minmax(0, 10.7rem) minmax(0, 1fr); }
+    .panel-resumen .panel-indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel-resumen .panel-modulos-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .panel-resumen .panel-indicador { min-height: 4.9rem; padding: .65rem; gap: .45rem; }
+    .panel-resumen .panel-indicador-icono { width: 1.95rem; height: 1.95rem; font-size: .92rem; }
+    .panel-resumen .panel-indicador-flecha { display: none; }
+    .panel-resumen .panel-distribucion { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    .panel-resumen .panel-modulos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .panel-resumen .panel-grafico-cabecera { flex-wrap: wrap; }
+}
+@media (max-width: 359.98px) {
+    .panel-resumen .panel-distribucion { grid-template-columns: minmax(0, 1fr); }
+    .panel-resumen .panel-anillo { width: 7.5rem; }
+}

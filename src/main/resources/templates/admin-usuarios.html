@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gestionar usuarios')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+<section class="seccion">
+    <div class="container">
+        <a class="btn btn-outline-vino mb-4" th:href="@{/admin/panel}">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver al panel
+        </a>
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Gestión de usuarios</h1>
+        <p class="text-muted mb-4">Consulta las cuentas y administra sus permisos de acceso.</p>
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted">Total de usuarios</p><h2 class="titulo mb-0" th:text="${total}">0</h2>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted">Administradores</p><h2 class="titulo mb-0" th:text="${administradores}">0</h2>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted">Clientes</p><h2 class="titulo mb-0 text-success" th:text="${clientes}">0</h2>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted">Cuentas inactivas</p><h2 class="titulo mb-0 text-danger" th:text="${inactivos}">0</h2>
+                </div></div>
+            </div>
+        </div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" th:if="${exito != null}">
+            <span th:text="${exito}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" th:if="${error != null}">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="card panel-modulo mb-4"><div class="card-body">
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="buscarUsuario">Buscar usuario</label>
+                    <input class="form-control" type="search" id="buscarUsuario" placeholder="Nombre o correo electrónico">
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="filtroRol">Rol</label>
+                    <select class="form-select" id="filtroRol">
+                        <option value="">Todos</option><option value="ROLE_ADMIN">Administrador</option><option value="ROLE_CLIENTE">Cliente</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="filtroEstado">Estado</label>
+                    <select class="form-select" id="filtroEstado">
+                        <option value="">Todos</option><option value="true">Activo</option><option value="false">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+        </div></div>
+        <div class="table-responsive tabla-admin-contenedor" th:unless="${#lists.isEmpty(usuarios)}">
+            <table class="table align-middle tabla-admin" style="min-width: 760px; font-size: 15px;">
+                <thead><tr>
+                    <th class="text-center" scope="col">N.º</th><th scope="col">Nombre</th>
+                    <th scope="col">Correo electrónico</th><th class="text-center" scope="col">Rol</th>
+                    <th class="text-center" scope="col">Estado</th><th class="text-center" scope="col">Acciones</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="u, stat : ${usuarios}" class="fila-usuario"
+                    th:attr="data-rol=${u.rol()},data-activo=${u.activo() ? 'true' : 'false'}">
+                    <td class="text-center" th:text="${stat.count}">1</td>
+                    <td class="nombre-usuario fw-semibold" th:text="${u.nombre()}">Usuario</td>
+                    <td class="correo-usuario" style="overflow-wrap:anywhere" th:text="${u.correo()}">Correo</td>
+                    <td class="text-center" th:text="${u.rol() == 'ROLE_ADMIN' ? 'Administrador' : (u.rol() == 'ROLE_CLIENTE' ? 'Cliente' : u.rol())}">Cliente</td>
+                    <td class="text-center">
+                        <span class="badge estado-reserva" th:classappend="${u.activo() ? 'estado-confirmada' : 'estado-cancelada'}"
+                              th:text="${u.activo() ? 'ACTIVO' : 'INACTIVO'}">ACTIVO</span>
+                    </td>
+                    <td class="text-center">
+                        <span class="text-muted" th:if="${u.propia()}">Tu cuenta</span>
+                        <button th:unless="${u.propia()}" type="button" class="btn btn-gestionar" data-bs-toggle="modal"
+                                th:attr="data-bs-target=|#usuario-${u.id()}|">Gestionar usuario</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="alert alert-secondary mt-3" th:if="${#lists.isEmpty(usuarios)}">No hay usuarios registrados.</p>
+        <p id="sinResultados" class="alert alert-secondary mt-3" hidden>No se encontraron usuarios con esos filtros.</p>
+    </div>
+</section>
+<th:block th:each="u : ${usuarios}">
+    <div th:unless="${u.propia()}" class="modal fade modal-gestion" th:id="|usuario-${u.id()}|"
+         th:attr="aria-labelledby=|tituloUsuario-${u.id()}|" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h4 titulo" th:id="|tituloUsuario-${u.id()}|">Gestionar usuario</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="gestion-datos mb-4">
+                    <p><strong>Nombre:</strong> <span th:text="${u.nombre()}"></span></p>
+                    <p style="overflow-wrap:anywhere"><strong>Correo:</strong> <span th:text="${u.correo()}"></span></p>
+                    <p class="mb-0"><strong>Estado:</strong> <span th:text="${u.activo() ? 'Activo' : 'Inactivo'}"></span></p>
+                </div>
+                <form method="post" th:action="@{/admin/usuarios/{id}/rol(id=${u.id()})}"
+                      onsubmit="return confirm('¿Confirmas el cambio de permisos de esta cuenta?');">
+                    <label class="form-label" th:for="|rol-${u.id()}|">Rol de usuario</label>
+                    <select class="form-select mb-2" name="rol" th:id="|rol-${u.id()}|" required>
+                        <option value="ROLE_CLIENTE" th:selected="${u.rol() == 'ROLE_CLIENTE'}">Cliente</option>
+                        <option value="ROLE_ADMIN" th:selected="${u.rol() == 'ROLE_ADMIN'}">Administrador</option>
+                    </select>
+                    <p class="small text-muted">El rol administrador otorga acceso a todos los módulos de gestión.</p>
+                    <button class="btn btn-reservar w-100" type="submit">Guardar rol</button>
+                </form>
+                <hr class="my-4">
+                <form method="post" th:action="@{/admin/usuarios/{id}/estado(id=${u.id()})}"
+                      onsubmit="return confirm('¿Confirmas el cambio de estado de esta cuenta?');">
+                    <input type="hidden" name="activo" th:value="${!u.activo()}">
+                    <button type="submit" class="gestion-opcion" th:classappend="${u.activo() ? 'opcion-cancelar' : 'opcion-confirmar'}">
+                        <strong th:text="${u.activo() ? 'Desactivar cuenta' : 'Activar cuenta'}"></strong>
+                        <small th:text="${u.activo() ? 'Bloquea el acceso sin eliminar las reservas.' : 'Restablece el acceso al sistema.'}"></small>
+                    </button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Cerrar ventana</button>
+            </div>
+        </div></div>
+    </div>
+</th:block>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+    const buscar = document.getElementById('buscarUsuario');
+    const rol = document.getElementById('filtroRol');
+    const estado = document.getElementById('filtroEstado');
+    const filas = Array.from(document.querySelectorAll('.fila-usuario'));
+    function normalizar(texto) {
+        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+    function filtrarUsuarios() {
+        const consulta = normalizar(buscar.value);
+        let visibles = 0;
+        filas.forEach(fila => {
+            const texto = normalizar(fila.querySelector('.nombre-usuario').textContent + ' ' + fila.querySelector('.correo-usuario').textContent);
+            const coincide = texto.includes(consulta) && (!rol.value || fila.dataset.rol === rol.value)
+                && (!estado.value || fila.dataset.activo === estado.value);
+            fila.hidden = !coincide;
+            if (coincide) visibles++;
+        });
+        document.getElementById('sinResultados').hidden = filas.length === 0 || visibles > 0;
+    }
+    buscar.addEventListener('input', filtrarUsuarios);
+    rol.addEventListener('change', filtrarUsuarios);
+    estado.addEventListener('change', filtrarUsuarios);
+</script>
+</body>
+</html>

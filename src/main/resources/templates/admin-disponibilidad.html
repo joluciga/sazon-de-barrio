@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Disponibilidad de mesas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+<section class="seccion">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a class="btn btn-outline-vino" th:href="@{/admin/panel}">← Volver al panel</a>
+            <a class="btn btn-outline-vino" th:href="@{/admin/mesas}">Gestionar mesas</a>
+            <a class="btn btn-outline-vino" th:href="@{/reservas/lista}">Ver reservas</a>
+        </div>
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Disponibilidad de mesas</h1>
+        <p class="text-muted">Consulta las mesas del restaurante para un intervalo de dos horas.</p>
+        <div class="card border-0 shadow-sm mb-4"><div class="card-body p-4">
+            <form method="get" th:action="@{/admin/mesas/disponibilidad}" class="row g-3 align-items-end">
+                <div class="col-12 col-md-5"><label for="fecha" class="form-label">Fecha</label>
+                    <input id="fecha" name="fecha" type="date" class="form-control" th:value="${fecha}" required></div>
+                <div class="col-12 col-md-4"><label for="hora" class="form-label">Hora de inicio</label>
+                    <input id="hora" name="hora" type="time" class="form-control" min="12:00" max="20:00" step="60" th:value="${hora}" required></div>
+                <div class="col-12 col-md-3"><button class="btn btn-reservar w-100" type="submit">Consultar disponibilidad</button></div>
+            </form>
+        </div></div>
+        <div class="alert alert-warning" th:if="${aviso != null}" th:text="${aviso}"></div>
+        <div th:if="${consultaValida}">
+            <p class="mb-3">Horario consultado: <strong th:text="${hora + ' – ' + fin}"></strong></p>
+            <div class="alert alert-warning" th:unless="${#strings.isEmpty(incidencias)}">
+                Hay reservas confirmadas sin capacidad asignada suficiente: <strong th:text="${incidencias}"></strong>.
+                Las mesas sin ocupación registrada se muestran por verificar hasta regularizar esas reservas.
+            </div>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg"><div class="card panel-estadistica h-100"><div class="card-body"><p>Total de mesas</p><h2 class="titulo" th:text="${total}"></h2></div></div></div>
+                <div class="col-6 col-lg"><div class="card panel-estadistica h-100"><div class="card-body"><p>Disponibles</p><h2 class="titulo text-success" th:text="${disponibles}"></h2></div></div></div>
+                <div class="col-6 col-lg"><div class="card panel-estadistica h-100"><div class="card-body"><p>Reservadas</p><h2 class="titulo text-danger" th:text="${reservadas}"></h2></div></div></div>
+                <div class="col-6 col-lg"><div class="card panel-estadistica h-100"><div class="card-body"><p>Inactivas</p><h2 class="titulo text-secondary" th:text="${inactivas}"></h2></div></div></div>
+                <div class="col-6 col-lg" th:if="${porVerificar > 0}"><div class="card panel-estadistica h-100"><div class="card-body"><p>Por verificar</p><h2 class="titulo text-warning" th:text="${porVerificar}"></h2></div></div></div>
+                <div class="col-6 col-lg"><div class="card panel-estadistica h-100"><div class="card-body"><p>Asientos libres verificados</p><h2 class="titulo" th:text="${capacidadLibre}"></h2></div></div></div>
+            </div>
+            <div class="card border-0 shadow-sm"><div class="card-body p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <h2 class="titulo h4 mb-0">Vista del salón</h2><small class="text-muted">Distribución esquemática por número de mesa</small>
+                </div>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4 col-xl-3" th:each="m : ${mesas}">
+                        <div class="h-100 rounded-3 border p-3 text-center"
+                             th:style="${m.estado() == 'DISPONIBLE' ? 'background:#e2f2e8;color:#146c43;' : (m.estado() == 'RESERVADA' ? 'background:#f8dce0;color:#a61d30;' : (m.estado() == 'INACTIVA' ? 'background:#eeeeee;color:#575757;' : 'background:#fff1cc;color:#795600;'))}">
+                            <svg viewBox="0 0 144 106" width="130" style="max-width:100%;height:auto" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="26" y="31" width="92" height="44" rx="9" fill="#381e29"/>
+                                <rect x="31" y="36" width="82" height="34" rx="5" fill="none" stroke="#d4aa73" stroke-width="1.5"/>
+                                <rect th:each="s : ${#numbers.sequence(1,m.capacidad())}" th:attr="x=${28 + ((s - 1) % ((m.capacidad() + 1) / 2)) * 15},y=${s &lt;= ((m.capacidad() + 1) / 2) ? 15 : 80}" width="12" height="10" rx="3" fill="#b69c82"/>
+                                <text x="72" y="57" text-anchor="middle" font-size="12" fill="#fff" th:text="${'Mesa ' + m.numero()}">Mesa</text>
+                            </svg>
+                            <h3 class="h5 fw-bold mb-1" th:text="${'Mesa ' + m.numero()}"></h3>
+                            <p class="mb-2" th:text="${m.capacidad() + ' personas'}"></p>
+                            <p class="fw-semibold mb-1" th:text="${m.estado()}"></p>
+                            <small th:unless="${#strings.isEmpty(m.reservas())}" th:text="${m.reservas()}"></small>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-muted mt-4 mb-0">Las reservas pendientes y canceladas no ocupan mesas. Esta consulta no confirma ni bloquea una reserva; la disponibilidad puede cambiar.</p>
+            </div></div>
+        </div>
+    </div>
+</section>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

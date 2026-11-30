@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gestión de mesas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+<section class="seccion">
+    <div class="container">
+        <a class="btn btn-outline-vino mb-4" th:href="@{/admin/panel}">
+            <i class="bi bi-arrow-left me-1"></i> Volver al panel
+        </a>
+
+        <a class="btn btn-reservar mb-4 ms-2"
+           th:href="@{/admin/mesas/disponibilidad}">
+            <i class="bi bi-calendar-check me-1"></i>
+            Ver disponibilidad
+        </a>
+
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Gestión de mesas</h1>
+        <p class="text-muted mb-4">Administra las mesas y la capacidad del restaurante.</p>
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-4">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted mb-2">Total de mesas</p>
+                    <h2 class="titulo mb-0" th:text="${totalMesas}">0</h2>
+                </div></div>
+            </div>
+            <div class="col-6 col-sm-4">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted mb-2">Mesas activas</p>
+                    <h2 class="titulo text-success mb-0" th:text="${mesasActivas}">0</h2>
+                </div></div>
+            </div>
+            <div class="col-6 col-sm-4">
+                <div class="card panel-estadistica h-100"><div class="card-body">
+                    <p class="text-muted mb-2">Capacidad activa</p>
+                    <h2 class="titulo mb-0" th:text="${capacidadActiva}">0</h2>
+                    <small class="text-muted">Personas</small>
+                </div></div>
+            </div>
+        </div>
+        <div th:if="${exito != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <span th:text="${exito}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div th:if="${error != null}" class="alert alert-danger alert-dismissible fade show" role="alert">
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <p class="text-muted mb-0">Activa significa habilitada, no necesariamente libre en un horario.</p>
+            <button type="button" class="btn btn-reservar" data-bs-toggle="modal" data-bs-target="#nuevaMesa">
+                <i class="bi bi-plus-circle me-1"></i> Nueva mesa
+            </button>
+        </div>
+        <div th:if="${#lists.isEmpty(mesas)}" class="alert alert-secondary">Todavía no hay mesas registradas.</div>
+        <div th:unless="${#lists.isEmpty(mesas)}" class="table-responsive tabla-admin-contenedor">
+            <table class="table align-middle tabla-admin mb-0" style="min-width: 540px;">
+                <thead><tr>
+                    <th class="text-center">Mesa</th>
+                    <th class="text-center">Capacidad</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="m : ${mesas}">
+                    <td class="text-center fw-semibold" th:text="|Mesa ${m.numero}|">Mesa 1</td>
+                    <td class="text-center" th:text="|${m.capacidad} personas|">2 personas</td>
+                    <td class="text-center">
+                        <span class="badge rounded-pill" th:classappend="${m.activa ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'}" th:text="${m.activa ? 'ACTIVA' : 'INACTIVA'}">ACTIVA</span>
+                    </td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-gestionar" data-bs-toggle="modal" th:attr="data-bs-target=|#mesa-${m.id}|">Gestionar mesa</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<div class="modal fade modal-gestion" id="nuevaMesa" tabindex="-1" aria-labelledby="nuevaMesaTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title titulo h4" id="nuevaMesaTitulo">Nueva mesa</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form th:action="@{/admin/mesas/registrar}" method="post">
+            <div class="modal-body p-4">
+                <label for="numero" class="form-label">Número de mesa</label>
+                <input id="numero" name="numero" type="number" min="1" max="2147483647" step="1" required class="form-control mb-3">
+                <label for="capacidadNueva" class="form-label">Capacidad (personas)</label>
+                <input id="capacidadNueva" name="capacidad" type="number" min="1" max="12" step="1" required class="form-control">
+                <p class="small text-muted mt-3 mb-0">La nueva mesa se registra como activa.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Volver</button>
+                <button type="submit" class="btn btn-reservar">Registrar mesa</button>
+            </div>
+        </form>
+    </div></div>
+</div>
+<th:block th:each="m : ${mesas}">
+    <div class="modal fade modal-gestion" th:id="|mesa-${m.id}|" tabindex="-1" th:attr="aria-labelledby=|tituloMesa-${m.id}|" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title titulo h4" th:id="|tituloMesa-${m.id}|" th:text="|Gestionar mesa ${m.numero}|">Gestionar mesa</h2>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="gestion-datos mb-3">
+                    <p class="mb-1">Número de mesa: <strong th:text="${m.numero}">1</strong></p>
+                    <p class="mb-0">Asignaciones registradas: <strong th:text="${asignaciones[m.id]}">0</strong></p>
+                </div>
+                <div class="alert alert-warning" th:if="${asignaciones[m.id] > 0}">Esta mesa tiene asignaciones. Por ahora no se puede modificar ni eliminar.</div>
+                <form th:action="@{/admin/mesas/{id}/editar(id=${m.id})}" method="post" th:if="${asignaciones[m.id] == 0}">
+                    <label th:for="|capacidad-${m.id}|" class="form-label">Capacidad (personas)</label>
+                    <input th:id="|capacidad-${m.id}|" name="capacidad" type="number" min="1" max="12" step="1" required class="form-control mb-3" th:value="${m.capacidad}">
+                    <label th:for="|activa-${m.id}|" class="form-label">Estado</label>
+                    <select th:id="|activa-${m.id}|" name="activa" class="form-select mb-3" required>
+                        <option value="true" th:selected="${m.activa}">Activa</option>
+                        <option value="false" th:selected="${!m.activa}">Inactiva</option>
+                    </select>
+                    <button class="btn btn-reservar w-100" type="submit">Guardar cambios</button>
+                </form>
+                <th:block th:if="${asignaciones[m.id] == 0}">
+                    <hr class="my-4">
+                    <form th:action="@{/admin/mesas/{id}/eliminar(id=${m.id})}" method="post" onsubmit="return confirm('¿Eliminar definitivamente esta mesa sin asignaciones?');">
+                        <button type="submit" class="gestion-opcion opcion-eliminar w-100">
+                            <strong><i class="bi bi-trash me-1"></i> Eliminar mesa</strong>
+                            <small>Elimina definitivamente una mesa sin asignaciones.</small>
+                        </button>
+                    </form>
+                </th:block>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Cerrar ventana</button></div>
+        </div></div>
+    </div>
+</th:block>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Página no encontrada')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<main class="seccion seccion-beige flex-grow-1">
+    <div class="container">
+        <p class="etiqueta mb-2">Error 404</p>
+        <h1 class="titulo">Página no encontrada</h1>
+        <p>Revisa la dirección o usa el menú para encontrar lo que buscas.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-reservar" th:href="@{/}">Volver al inicio</a>
+            <a class="btn btn-outline-vino" th:href="@{/menu}">Ver la carta</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nosotros')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('nosotros')}"></nav>
+
+<section class="seccion">
+    <div class="container">
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Nosotros</h1>
+        <p class="lead col-lg-8 px-0">Sazón de Barrio S.A.C. es un restaurante familiar de comida criolla peruana:
+            ají de gallina, lomo saltado, seco norteño, arroz con pato y mucho más.</p>
+
+        <div class="row g-4 mt-2">
+            <div class="col-12 col-md-6">
+                <div class="card tarjeta-info h-100"><div class="card-body">
+                    <h2 class="h4 titulo">Nuestra misión</h2>
+                    <p class="mb-0">Ofrecer platos de comida criolla peruana preparados con ingredientes frescos y
+                        recetas tradicionales, con una atención cercana y de calidad, apoyada en soluciones
+                        tecnológicas para reservar mesas y conocer el menú de manera sencilla.</p>
+                </div></div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="card tarjeta-info h-100"><div class="card-body">
+                    <h2 class="h4 titulo">Nuestra visión</h2>
+                    <p class="mb-0">Ser reconocidos, hacia el año 2028, como uno de los restaurantes de comida
+                        criolla preferidos de la zona, por la calidad de nuestros platos, la calidez en la atención y
+                        el uso de herramientas digitales.</p>
+                </div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

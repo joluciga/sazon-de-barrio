@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Gestionar categorías')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('admin')}"></nav>
+
+<section class="seccion">
+    <div class="container">
+
+        <a class="btn btn-outline-vino mb-4"
+           th:href="@{/admin/panel}">
+            <i class="bi bi-arrow-left me-1"></i>
+            Volver al panel
+        </a>
+
+        <div class="linea-acento"></div>
+
+        <h1 class="titulo">Gestión de categorías</h1>
+
+        <p class="text-muted mb-4">
+            Organiza las categorías de la carta del restaurante.
+        </p>
+
+        <!-- ESTADÍSTICAS -->
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-6">
+                <div class="card panel-estadistica">
+                    <div class="card-body">
+
+                        <p class="text-muted">
+                            Categorías registradas
+                        </p>
+
+                        <h2 class="titulo mb-0"
+                            th:text="${#lists.size(categorias)}">
+                            0
+                        </h2>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="card panel-estadistica">
+                    <div class="card-body">
+
+                        <p class="text-muted">
+                            Platos registrados
+                        </p>
+
+                        <h2 class="titulo text-success mb-0"
+                            th:text="${totalPlatos}">
+                            0
+                        </h2>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MENSAJES -->
+
+        <div class="alert alert-success alert-dismissible fade show"
+             th:if="${exito != null}" role="alert">
+
+            <span th:text="${exito}"></span>
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <div class="alert alert-danger alert-dismissible fade show"
+             th:if="${error != null}" role="alert">
+
+            <span th:text="${error}"></span>
+
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+
+        <!-- NUEVA CATEGORÍA -->
+
+        <div class="card panel-modulo mb-4">
+
+            <div class="card-body">
+
+                <h2 class="titulo h4 mb-3">
+                    Nueva categoría
+                </h2>
+
+                <form th:action="@{/admin/categorias/registrar}"
+                      method="post">
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-12 col-md-8">
+
+                            <label for="etiqueta"
+                                   class="form-label">
+                                Nombre de categoría
+                            </label>
+
+                            <input type="text"
+                                   id="etiqueta"
+                                   name="etiqueta"
+                                   class="form-control"
+                                   placeholder="Ej. Comida marina"
+                                   minlength="2"
+                                   maxlength="40"
+                                   required>
+
+                        </div>
+
+                        <div class="col-12 col-md-4">
+
+                            <button type="submit"
+                                    class="btn btn-reservar w-100">
+
+                                <i class="bi bi-plus-circle me-1"></i>
+                                Registrar categoría
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <p class="small text-muted mt-2 mb-0">
+
+                        El código interno se genera automáticamente.
+
+                        <span id="codigoPreview"></span>
+
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- LISTA VACÍA -->
+
+        <div class="alert alert-secondary"
+             th:if="${#lists.isEmpty(categorias)}">
+
+            Todavía no hay categorías registradas.
+
+        </div>
+
+        <!-- TABLA DE CATEGORÍAS -->
+
+        <div class="table-responsive tabla-admin-contenedor"
+             th:unless="${#lists.isEmpty(categorias)}">
+
+            <table class="table align-middle tabla-admin"
+                   style="min-width: 600px;">
+
+                <thead>
+
+                <tr>
+                    <th class="text-center" style="width: 10%;">
+                        N.º
+                    </th>
+
+                    <th style="width: 40%;">
+                        Nombre de categoría
+                    </th>
+
+                    <th class="text-center" style="width: 20%;">
+                        Platos asociados
+                    </th>
+
+                    <th class="text-center" style="width: 30%;">
+                        Acciones
+                    </th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="c, stat : ${categorias}">
+
+                    <td class="text-center"
+                        th:text="${stat.count}">1</td>
+
+                    <td class="fw-semibold"
+                        th:text="${c.etiqueta}">
+                        Entradas
+                    </td>
+
+                    <td class="text-center">
+
+                        <span class="badge rounded-pill fs-6"
+                              th:classappend="${cantidades[c.id] > 0
+                              ? 'bg-success-subtle text-success'
+                              : 'bg-secondary-subtle text-secondary'}"
+                              th:text="${cantidades[c.id]}">
+                            0
+                        </span>
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <button type="button"
+                                class="btn btn-gestionar"
+                                data-bs-toggle="modal"
+                                th:attr="data-bs-target=|#categoria-${c.id}|">
+
+                            <i class="bi bi-sliders me-1"></i>
+                            Gestionar categoría
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- VENTANAS DE GESTIÓN -->
+
+<th:block th:each="c : ${categorias}">
+
+    <div class="modal fade modal-gestion"
+         th:id="|categoria-${c.id}|"
+         th:attr="aria-labelledby=|tituloCategoria-${c.id}|"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 class="modal-title h4 titulo"
+                        th:id="|tituloCategoria-${c.id}|">
+                        Gestionar categoría
+                    </h2>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body p-4">
+
+                    <div class="gestion-datos mb-4">
+
+                        <p>
+                            <strong>Categoría:</strong>
+                            <span th:text="${c.etiqueta}"></span>
+                        </p>
+
+                        <p>
+                            <strong>Código interno:</strong>
+                            <span th:text="${c.codigo}"></span>
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Platos asociados:</strong>
+                            <span th:text="${cantidades[c.id]}"></span>
+                        </p>
+
+                    </div>
+
+                    <!-- EDITAR CATEGORÍA -->
+
+                    <form th:action="@{/admin/categorias/{id}/editar(id=${c.id})}"
+                          method="post">
+
+                        <label class="form-label"
+                               th:for="|etiqueta-${c.id}|">
+                            Nombre de categoría
+                        </label>
+
+                        <input type="text"
+                               th:id="|etiqueta-${c.id}|"
+                               name="etiqueta"
+                               class="form-control mb-3"
+                               th:value="${c.etiqueta}"
+                               minlength="2"
+                               maxlength="40"
+                               required>
+
+                        <button type="submit"
+                                class="btn btn-reservar w-100">
+
+                            <i class="bi bi-check-circle me-1"></i>
+                            Guardar cambios
+
+                        </button>
+
+                    </form>
+
+                    <hr class="my-4">
+
+                    <!-- RESTRICCIÓN DE ELIMINACIÓN -->
+
+                    <div class="alert alert-warning mb-0"
+                         th:if="${cantidades[c.id] > 0}">
+
+                        <i class="bi bi-lock me-1"></i>
+
+                        <strong>Eliminación no disponible</strong>
+
+                        <p class="small mt-2 mb-0">
+
+                            Esta categoría tiene platos asociados.
+                            Debes reasignarlos o retirarlos antes
+                            de poder eliminarla.
+
+                        </p>
+
+                    </div>
+
+                    <!-- ELIMINAR CATEGORÍA VACÍA -->
+
+                    <form th:if="${cantidades[c.id] == 0}"
+                          th:action="@{/admin/categorias/{id}/eliminar(id=${c.id})}"
+                          method="post"
+                          onsubmit="return confirm('¿Deseas eliminar definitivamente esta categoría?');">
+
+                        <button type="submit"
+                                class="gestion-opcion opcion-eliminar">
+
+                            <strong>
+                                <i class="bi bi-trash me-1"></i>
+                                Eliminar categoría
+                            </strong>
+
+                            <small>
+                                Esta categoría no tiene platos asociados.
+                            </small>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-vino"
+                            data-bs-dismiss="modal">
+
+                        Cerrar ventana
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</th:block>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+
+<!-- VISTA PREVIA DEL CÓDIGO AUTOMÁTICO -->
+
+<script>
+    const nombreCategoria = document.getElementById('etiqueta');
+    const codigoPreview = document.getElementById('codigoPreview');
+
+    nombreCategoria.addEventListener('input', function () {
+
+        const codigo = this.value
+            .trim()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toUpperCase()
+            .replace(/[^A-Z0-9]+/g, '_')
+            .replace(/^_+|_+$/g, '')
+            .substring(0, 20)
+            .replace(/_+$/g, '');
+
+        codigoPreview.textContent = codigo
+            ? ' Código previsto: ' + codigo
+            : '';
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Contacto')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('contacto')}"></nav>
+
+<section class="seccion seccion-beige">
+    <div class="container">
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Contacto</h1>
+
+        <div class="row g-4 mt-1">
+            <div class="col-12 col-lg-5">
+                <div class="card tarjeta-info h-100"><div class="card-body">
+                    <h2 class="h4 titulo">Dónde encontrarnos</h2>
+                    <p><strong>Ubicación:</strong> Av. Los Sauces 123 (dirección referencial)</p>
+                    <p><strong>Horario:</strong> martes a domingo, 12:00 p. m. – 10:00 p. m.</p>
+                    <p class="mb-3"><strong>Cerramos:</strong> los lunes.</p>
+                    <a class="btn btn-reservar" th:href="@{/reservas}">Reservar mesa</a>
+                </div></div>
+            </div>
+
+            <!-- Acordeón de Bootstrap con preguntas frecuentes -->
+            <div class="col-12 col-lg-7">
+                <h2 class="h4 titulo mb-3">Preguntas frecuentes</h2>
+                <div class="accordion" id="faq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                ¿Necesito reservar con anticipación?</button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+                            <div class="accordion-body">No es obligatorio, pero reservar asegura tu mesa, sobre todo los fines de semana.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                ¿Hasta qué hora puedo reservar?</button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body">Aceptamos reservas de 12:00 a 20:00 horas, de martes a domingo.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                ¿Atienden grupos grandes?</button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                            <div class="accordion-body">El formulario admite hasta 12 personas. Para grupos mayores, comunícate directamente con el local.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Menú')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('menu')}"></nav>
+
+<section class="seccion seccion-beige">
+    <div class="container">
+        <div class="linea-acento"></div>
+        <h1 class="titulo">Nuestro menú</h1>
+        <p class="mb-4">Una selección de los platos que más piden nuestros clientes, organizados por categoría.
+            Toca “Ver detalle” para conocer cada plato.</p>
+
+        <p class="alert alert-light" th:if="${platosPorCategoria.isEmpty()}">La carta aún no tiene platos disponibles.</p>
+        <p class="small text-muted" th:unless="${platosPorCategoria.isEmpty()}">Imágenes referenciales.</p>
+        <ul class="nav nav-pills pestanas mb-4" id="pestanasMenu" role="tablist">
+            <li class="nav-item" role="presentation" th:each="entrada, estado : ${platosPorCategoria}">
+                <button class="nav-link" th:classappend="${estado.first} ? 'active'" type="button" role="tab"
+                        data-bs-toggle="pill"
+                        th:id="|pestana-${entrada.key.codigo}|"
+                        th:attr="data-bs-target=|#tab-${entrada.key.codigo}|,aria-controls=|tab-${entrada.key.codigo}|,aria-selected=${estado.first}"
+                        th:text="${entrada.key.etiqueta}">Categoría</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade" th:classappend="${estado.first} ? 'show active'"
+                 th:id="|tab-${entrada.key.codigo}|" th:attr="aria-labelledby=|pestana-${entrada.key.codigo}|"
+                 role="tabpanel" tabindex="0"
+                 th:each="entrada, estado : ${platosPorCategoria}">
+
+                <!-- Sistema de filas y columnas de Bootstrap: 1 / 2 / 3 tarjetas según el ancho -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col" th:each="p : ${entrada.value}">
+                        <div class="card plato h-100">
+                            <img th:if="${@imagenesPlato.existe(p.imagen)}"
+                                 th:src="@{/img/platos/{archivo}(archivo=${p.imagen})}"
+                                 th:alt="${p.nombre}" class="foto-plato" width="352" height="352" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h2 class="h5 card-title titulo" th:text="${p.nombre}">Plato</h2>
+                                <p class="card-text small text-secondary flex-grow-1" th:text="${p.descripcion}">Descripción</p>
+                                <div class="d-flex justify-content-between align-items-center mt-2">
+                                    <span class="precio" th:text="'S/ ' + ${p.precio}">S/ 0</span>
+                                    <button type="button" class="btn btn-sm btn-outline-vino"
+                                            data-bs-toggle="modal" data-bs-target="#modalPlato"
+                                            th:data-nombre="${p.nombre}"
+                                            th:data-descripcion="${p.descripcion}"
+                                            th:data-precio="'S/ ' + ${p.precio}"
+                                            th:data-categoria="${p.categoria.etiqueta}"
+                                            th:attr="data-imagen=${@imagenesPlato.existe(p.imagen)} ? @{/img/platos/{archivo}(archivo=${p.imagen})} : ''">Ver detalle</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VENTANA MODAL (Bootstrap): se rellena con los data-* del botón que la abre -->
+<div class="modal fade" id="modalPlato" tabindex="-1" aria-labelledby="modalPlatoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <p class="etiqueta mb-1" id="modalPlatoCategoria">Categoría</p>
+                    <h2 class="modal-title h4 titulo" id="modalPlatoTitulo">Plato</h2>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <img id="modalPlatoImagen" class="foto-plato rounded mb-3" alt="" width="352" height="352" hidden>
+                <p id="modalPlatoDescripcion">Descripción</p>
+                <p class="precio fs-4 mb-0" id="modalPlatoPrecio">S/ 0</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-vino" data-bs-dismiss="modal">Cerrar</button>
+                <a class="btn btn-reservar" th:href="@{/reservas}">Reservar mesa</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/menu.js}"></script>
+</body>
+</html>

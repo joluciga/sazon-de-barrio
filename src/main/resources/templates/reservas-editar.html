@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Editar reserva')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('reservas')}"></nav>
+
+<section class="seccion">
+    <div class="container">
+        <div class="row gy-5">
+
+            <!-- FORMULARIO: th:object enlaza el formulario con la clase Reserva del servidor -->
+            <div class="col-12 col-lg-7">
+                <div class="linea-acento"></div>
+                <h1 class="titulo">Editar reserva N.º <span th:text="${reserva.id}">1</span></h1>
+                <p class="mb-4">Modifica los datos y guarda los cambios. Se aplican las mismas reglas del restaurante que al registrar. Los campos con * son obligatorios.</p>
+
+                <form th:action="@{/reservas/{id}/editar(id=${reserva.id})}" th:object="${reserva}" method="post" novalidate class="formulario">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label for="nombre" class="form-label">Nombre completo *</label>
+                            <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                                   th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="telefono" class="form-label">Teléfono *</label>
+                            <input type="tel" id="telefono" class="form-control" placeholder="9XXXXXXXX"
+                                   th:field="*{telefono}"
+                                   th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{telefono}">Error</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="correo" class="form-label">Correo electrónico (opcional)</label>
+                            <input type="email" id="correo" class="form-control" th:field="*{correo}"
+                                   th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{correo}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="fecha" class="form-label">Fecha *</label>
+                            <input type="date" id="fecha" class="form-control" th:field="*{fecha}"
+                                   th:min="${hoy}"
+                                   th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{fecha}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="hora" class="form-label">Hora *</label>
+                            <input type="time" id="hora" class="form-control" th:field="*{hora}"
+                                   min="12:00" max="20:00" step="900"
+                                   th:classappend="${#fields.hasErrors('hora')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{hora}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="personas" class="form-label">Personas *</label>
+                            <input type="number" id="personas" class="form-control" min="1" max="12"
+                                   th:field="*{personas}"
+                                   th:classappend="${#fields.hasErrors('personas')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{personas}">Error</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="comentarios" class="form-label">Comentarios (opcional)</label>
+                            <textarea id="comentarios" rows="3" class="form-control" th:field="*{comentarios}"
+                                      placeholder="Cumpleaños, silla para bebé, alguna alergia…"
+                                      th:classappend="${#fields.hasErrors('comentarios')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{comentarios}">Error</div>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-reservar btn-lg">Guardar cambios</button>
+                            <a class="btn btn-outline-vino btn-lg ms-2" th:href="@{/reservas/lista}">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- DATOS DE CONTACTO -->
+            <div class="col-12 col-lg-5">
+                <div class="card tarjeta-info">
+                    <div class="card-body">
+                        <h2 class="h4 titulo">Antes de reservar</h2>
+                        <ul class="mb-3">
+                            <li>Atendemos de martes a domingo (los lunes cerramos).</li>
+                            <li>Las reservas se aceptan de 12:00 a 20:00.</li>
+                            <li>Para grupos de más de 12 personas, llámanos.</li>
+                        </ul>
+                        <p class="mb-0 small">¿Prefieres hablar con nosotros? Escríbenos desde la página de
+                            <a th:href="@{/contacto}">contacto</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

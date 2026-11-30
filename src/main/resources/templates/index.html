@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('inicio')}"></nav>
+
+<main>
+    <header class="hero portada">
+        <div class="container">
+            <div class="row align-items-center gy-4 gy-lg-0">
+                <div class="col-lg-5">
+                    <h1 class="display-3 titulo">Sabor de casa,<br><em>tradición</em> criolla.</h1>
+                    <p class="lead hero-texto">Cocina peruana con ingredientes frescos y recetas de familia.</p>
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a class="btn btn-dorado" th:href="@{/menu}">Ver el menú</a>
+                        <a class="btn btn-outline-crema" th:href="@{/reservas}">Reservar una mesa</a>
+                    </div>
+                    <p class="portada-horario mt-4 mb-0">
+                        <i class="bi bi-clock me-1" aria-hidden="true"></i>
+                        Martes a domingo, 12:00 a 22:00
+                    </p>
+                </div>
+                <div class="col-lg-7" th:if="${principal != null}">
+                    <figure class="portada-foto mb-0">
+                        <img th:src="@{/img/platos/{archivo}(archivo=${principal.imagen})}"
+                             th:alt="${principal.nombre}" width="352" height="352" fetchpriority="high">
+                        <figcaption th:text="${principal.nombre}">Plato criollo</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="seccion seccion-beige" th:unless="${#lists.isEmpty(destacados)}" aria-labelledby="titulo-destacados">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+                <h2 id="titulo-destacados" class="titulo mb-0">Destacados de la carta</h2>
+                <a class="btn btn-outline-vino" th:href="@{/menu}">Ver toda la carta</a>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4">
+                <div class="col" th:each="plato : ${destacados}">
+                    <article class="card plato h-100">
+                        <img th:if="${@imagenesPlato.existe(plato.imagen)}"
+                             th:src="@{/img/platos/{archivo}(archivo=${plato.imagen})}"
+                             class="foto-plato" width="352" height="352" loading="lazy" alt="">
+                        <div class="card-body">
+                            <h3 class="h5 titulo" th:text="${plato.nombre}">Plato</h3>
+                            <p class="precio mb-0" th:text="|S/ ${plato.precio}|">S/ 0</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <p class="small text-muted mb-0 mt-3" th:if="${principal != null}">Imágenes referenciales.</p>
+        </div>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-historia">
+        <div class="container">
+            <div class="linea-acento"></div>
+            <h2 class="titulo" id="titulo-historia">Una cocina con historia de barrio</h2>
+            <p>Sazón de Barrio nació como un pequeño local de esquina. Hoy seguimos preparando cada plato
+                con la misma calma con la que se cocina en una casa peruana.</p>
+            <a class="btn btn-outline-vino" th:href="@{/nosotros}">Conócenos</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

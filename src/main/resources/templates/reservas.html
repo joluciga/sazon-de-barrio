@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Reservas')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar('reservas')}"></nav>
+
+<section class="seccion">
+    <div class="container">
+        <div class="row gy-5">
+
+            <!-- FORMULARIO: th:object enlaza el formulario con la clase Reserva del servidor -->
+            <div class="col-12 col-lg-7">
+                <div class="linea-acento"></div>
+                <h1 class="titulo">Reserva tu mesa</h1>
+                <p class="mb-4">Completa el formulario y registraremos tu solicitud. Los campos con * son obligatorios.</p>
+
+                <form th:action="@{/reservas}" th:object="${reserva}" method="post" novalidate class="formulario">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label for="nombre" class="form-label">Nombre completo *</label>
+                            <input type="text" id="nombre" class="form-control" th:field="*{nombre}"
+                                   th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{nombre}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label for="telefono" class="form-label">Teléfono *</label>
+                            <input type="tel" id="telefono" class="form-control" placeholder="9XXXXXXXX"
+                                   th:field="*{telefono}"
+                                   th:classappend="${#fields.hasErrors('telefono')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{telefono}">Error</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="correo" class="form-label">Correo electrónico (opcional)</label>
+                            <input type="email" id="correo" class="form-control" th:field="*{correo}"
+                                   th:classappend="${#fields.hasErrors('correo')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{correo}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="fecha" class="form-label">Fecha *</label>
+                            <input type="date" id="fecha" class="form-control" th:field="*{fecha}"
+                                   th:min="${hoy}"
+                                   th:classappend="${#fields.hasErrors('fecha')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{fecha}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4">
+                            <label for="hora" class="form-label">Hora *</label>
+                            <input type="time" id="hora" class="form-control" th:field="*{hora}"
+                                   min="12:00" max="20:00" step="900"
+                                   th:classappend="${#fields.hasErrors('hora')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{hora}">Error</div>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label for="personas" class="form-label">Personas *</label>
+                            <input type="number" id="personas" class="form-control" min="1" max="12"
+                                   th:field="*{personas}"
+                                   th:classappend="${#fields.hasErrors('personas')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{personas}">Error</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="comentarios" class="form-label">Comentarios (opcional)</label>
+                            <textarea id="comentarios" rows="3" class="form-control" th:field="*{comentarios}"
+                                      placeholder="Cumpleaños, silla para bebé, alguna alergia…"
+                                      th:classappend="${#fields.hasErrors('comentarios')} ? 'is-invalid'"></textarea>
+                            <div class="invalid-feedback" th:errors="*{comentarios}">Error</div>
+                        </div>
+
+
+                        <!-- CONSULTAR DISPONIBILIDAD -->
+
+                        <div class="col-12">
+
+                            <button type="button"
+                                    id="consultarDisponibilidad"
+                                    class="btn btn-outline-vino"
+                                    th:data-url="@{/reservas/disponibilidad}">
+
+                                Consultar disponibilidad
+
+                            </button>
+
+                            <div id="resultadoDisponibilidad"
+                                 class="alert mt-3 mb-0"
+                                 role="status"
+                                 aria-live="polite"
+                                 hidden>
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-reservar btn-lg">Solicitar reserva</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- DATOS DE CONTACTO -->
+            <div class="col-12 col-lg-5">
+                <div class="card tarjeta-info">
+                    <div class="card-body">
+                        <h2 class="h4 titulo">Antes de reservar</h2>
+                        <ul class="mb-3">
+                            <li>Atendemos de martes a domingo.</li>
+                            <li>Las reservas se aceptan de 12:00 a 20:00.</li>
+                            <li>Para grupos de más de 12 personas, llámanos.</li>
+                        </ul>
+                        <p class="mb-0 small">¿Prefieres hablar con nosotros? Escríbenos desde la página de
+                            <a th:href="@{/contacto}">contacto</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- MODAL DE CONFIRMACIÓN -->
+<div class="modal fade"
+     id="modalConfirmacion"
+     tabindex="-1"
+     aria-labelledby="modalConfirmacionTitulo"
+     aria-hidden="true"
+     th:if="${solicitudRegistrada != null}">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title h4 titulo"
+                    id="modalConfirmacionTitulo">
+                    ¡Solicitud registrada!
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    Gracias,
+                    <strong th:text="${solicitudRegistrada.nombre}">
+                        Cliente
+                    </strong>.
+                    Tu solicitud ha sido registrada correctamente.
+                </p>
+
+                <div class="bg-light rounded p-3 mb-3">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <strong>Código de reserva:</strong>
+
+                        <strong th:text="${'RES-' + #numbers.formatInteger(solicitudRegistrada.id, 4)}">
+                            RES-0001
+                        </strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <strong>Estado:</strong>
+
+                        <span class="badge rounded-pill bg-warning text-dark">
+                            PENDIENTE
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    <ul class="list-unstyled mb-0">
+
+                        <li class="mb-2">
+                            <strong>Fecha:</strong>
+                            <span th:text="${#temporals.format(solicitudRegistrada.fecha, 'dd/MM/yyyy')}">
+                                01/01/2026
+                            </span>
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Hora:</strong>
+                            <span th:text="${#temporals.format(solicitudRegistrada.hora, 'HH:mm')}">
+                                12:00
+                            </span>
+                        </li>
+
+                        <li>
+                            <strong>Personas:</strong>
+                            <span th:text="${solicitudRegistrada.personas}">
+                                2
+                            </span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <p class="small text-muted mb-0">
+                    Tu solicitud está pendiente de confirmación
+                    por parte del restaurante.
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <!-- BOTÓN PARA CLIENTES -->
+
+                <a sec:authorize="hasRole('CLIENTE')"
+                   class="btn btn-outline-vino"
+                   th:href="@{/mis-reservas}">
+                    Ver mis reservas
+                </a>
+
+                <!-- BOTÓN PARA ADMINISTRADORES -->
+
+                <a sec:authorize="hasRole('ADMIN')"
+                   class="btn btn-outline-vino"
+                   th:href="@{/reservas/lista}">
+                    Administrar reservas
+                </a>
+
+                <button type="button"
+                        class="btn btn-reservar"
+                        data-bs-dismiss="modal">
+                    Entendido
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<!-- Abre automáticamente el modal cuando se registra una solicitud -->
+<script th:if="${solicitudRegistrada != null}">
+    new bootstrap.Modal(document.getElementById('modalConfirmacion')).show();
+</script>
+<script th:src="@{/js/disponibilidad-cliente.js}"></script>
+</body>
+</html>

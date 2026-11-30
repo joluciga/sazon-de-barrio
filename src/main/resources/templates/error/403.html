@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso denegado')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<main class="seccion seccion-beige flex-grow-1">
+    <div class="container">
+        <p class="etiqueta mb-2">Error 403</p>
+        <h1 class="titulo">Acceso denegado</h1>
+        <p>Tu cuenta no tiene permiso para acceder a esta página o realizar esta acción.</p>
+        <a class="btn btn-reservar" th:href="@{/}">Volver al inicio</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
