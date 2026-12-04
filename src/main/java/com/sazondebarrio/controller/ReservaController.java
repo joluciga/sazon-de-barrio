@@ -21,8 +21,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.security.Principal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Controller
 public class ReservaController {
@@ -97,7 +100,16 @@ public class ReservaController {
 
     @GetMapping("/mis-reservas")
     public String misReservas(Model model, Principal principal) {
-        model.addAttribute("reservas", reservaService.listarPorUsuario(principal.getName()));
+        List<Reserva> reservas = reservaService.listarPorUsuario(principal.getName());
+        LocalDateTime ahora = LocalDateTime.now(ReservaService.ZONA_RESTAURANTE);
+        Map<Boolean, List<Reserva>> porActividad = reservas.stream()
+                .collect(Collectors.partitioningBy(r -> r.getEstado() == EstadoReserva.CONFIRMADA
+                        || (r.getEstado() == EstadoReserva.PENDIENTE && !r.getFecha().atTime(r.getHora()).isBefore(ahora))));
+        List<Reserva> historial = porActividad.get(false).stream()
+                .sorted(Comparator.comparing(Reserva::getFecha).thenComparing(Reserva::getHora).reversed())
+                .toList();
+        model.addAttribute("activas", porActividad.get(true));
+        model.addAttribute("historial", historial);
         return "mis-reservas";
     }
 

@@ -81,9 +81,10 @@
 
                             <button type="button"
                                     id="consultarDisponibilidad"
-                                    class="btn btn-outline-vino"
+                                    class="btn btn-accion-reserva btn-accion-reserva-secundaria"
                                     th:data-url="@{/reservas/disponibilidad}">
 
+                                <i class="bi bi-calendar-check" aria-hidden="true"></i>
                                 Consultar disponibilidad
 
                             </button>
@@ -99,7 +100,9 @@
 
 
                         <div class="col-12">
-                            <button type="submit" class="btn btn-reservar btn-lg">Solicitar reserva</button>
+                            <button type="submit" class="btn btn-accion-reserva btn-accion-reserva-principal">
+                                <i class="bi bi-calendar-plus" aria-hidden="true"></i> Solicitar reserva
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -180,7 +183,7 @@
 
                         <strong>Estado:</strong>
 
-                        <span class="badge rounded-pill bg-warning text-dark">
+                        <span class="estado-reserva estado-pendiente">
                             PENDIENTE
                         </span>
 
@@ -224,27 +227,27 @@
 
             <div class="modal-footer">
 
+                <button type="button"
+                        class="btn btn-accion-reserva btn-accion-reserva-secundaria"
+                        data-bs-dismiss="modal">
+                    Entendido
+                </button>
+
                 <!-- BOTÓN PARA CLIENTES -->
 
                 <a sec:authorize="hasRole('CLIENTE')"
-                   class="btn btn-outline-vino"
+                   class="btn btn-accion-reserva btn-accion-reserva-principal"
                    th:href="@{/mis-reservas}">
-                    Ver mis reservas
+                    <i class="bi bi-calendar3" aria-hidden="true"></i> Ver mis reservas
                 </a>
 
                 <!-- BOTÓN PARA ADMINISTRADORES -->
 
                 <a sec:authorize="hasRole('ADMIN')"
-                   class="btn btn-outline-vino"
+                   class="btn btn-accion-reserva btn-accion-reserva-principal"
                    th:href="@{/reservas/lista}">
-                    Administrar reservas
+                    <i class="bi bi-calendar3" aria-hidden="true"></i> Administrar reservas
                 </a>
-
-                <button type="button"
-                        class="btn btn-reservar"
-                        data-bs-dismiss="modal">
-                    Entendido
-                </button>
 
             </div>
 

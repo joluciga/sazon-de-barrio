@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis reservas')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('mis-reservas')}"></nav>
+
+<main class="mis-reservas">
+    <div class="container">
+        <header class="mis-reservas-cabecera">
+            <h1 class="titulo">Mis reservas</h1>
+            <a class="btn btn-accion-reserva btn-accion-reserva-principal" th:href="@{/reservas}">
+                <i class="bi bi-calendar-plus" aria-hidden="true"></i> Nueva reserva
+            </a>
+        </header>
+
+        <p class="alert alert-success" role="status" th:if="${exito != null}" th:text="${exito}"></p>
+
+        <section class="mis-reservas-seccion" aria-labelledby="titulo-activas">
+            <h2 class="titulo" id="titulo-activas">Reservas activas</h2>
+            <p class="mis-reservas-vacio" th:if="${#lists.isEmpty(activas)}">
+                <i class="bi bi-calendar3" aria-hidden="true"></i> No tienes reservas activas.
+            </p>
+            <div th:unless="${#lists.isEmpty(activas)}">
+                <div th:replace="~{fragments/tarjetas-reservas :: tarjetas(${activas}, false)}"></div>
+            </div>
+        </section>
+
+        <section class="mis-reservas-seccion" aria-labelledby="titulo-historial" th:unless="${#lists.isEmpty(historial)}">
+            <h2 class="titulo" id="titulo-historial">Historial</h2>
+            <div th:replace="~{fragments/tarjetas-reservas :: tarjetas(${historial}, true)}"></div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

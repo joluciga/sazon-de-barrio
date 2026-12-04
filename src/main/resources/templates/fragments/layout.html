@@ -112,10 +112,19 @@
 
                 <!-- OPCIONES PARA CLIENTES -->
 
+                <li class="nav-item" sec:authorize="hasRole('CLIENTE')">
+                    <a class="nav-link"
+                       th:classappend="${activo == 'mis-reservas'} ? 'active'"
+                       th:attr="aria-current=${activo == 'mis-reservas'} ? 'page' : null"
+                       th:href="@{/mis-reservas}">
+                        Mis reservas
+                    </a>
+                </li>
                 <li class="nav-item ms-lg-2"
                     sec:authorize="hasRole('CLIENTE')">
 
-                    <a class="btn btn-reservar"
+                    <a class="btn btn-accion-reserva btn-accion-reserva-principal"
+                       th:attr="aria-current=${activo == 'reservas'} ? 'page' : null"
                        th:href="@{/reservas}">
                         Reservar mesa
                     </a>

@@ -169,7 +169,7 @@
 
         <!-- ===== TABLA DE RESERVAS ===== -->
 
-        <div class="table-responsive tabla-admin-contenedor"
+        <div class="table-responsive tabla-admin-contenedor tabla-reservas-contenedor"
              th:unless="${#lists.isEmpty(reservas)}">
 
             <table class="table align-middle tabla-admin">
@@ -407,6 +407,7 @@
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script th:src="@{/js/encabezado-reservas.js}" defer></script>
 
 
 </body>

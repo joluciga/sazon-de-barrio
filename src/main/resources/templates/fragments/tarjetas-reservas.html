@@ -1,0 +1,37 @@
+<div th:fragment="tarjetas(reservas, delHistorial)" class="row g-3">
+    <div class="col-md-6 col-xl-4" th:each="r : ${reservas}">
+        <article class="reserva-ficha">
+            <header class="reserva-ficha-cabecera">
+                <h3 class="titulo" th:text="${'RES-' + #numbers.formatInteger(r.id, 4)}">RES-0001</h3>
+                <span class="estado-reserva" th:classappend="|estado-${r.estado.name().toLowerCase()}|"
+                      th:text="${r.estado}">PENDIENTE</span>
+            </header>
+            <p class="reserva-ficha-nombre" th:text="${r.nombre}">Nombre</p>
+            <dl class="reserva-ficha-datos">
+                <div>
+                    <dt><i class="bi bi-calendar3" aria-hidden="true"></i> Fecha y hora</dt>
+                    <dd>
+                        <time th:attr="datetime=|${r.fecha}T${r.hora}|"
+                              th:text="|${#temporals.format(r.fecha, 'dd/MM/yyyy')} · ${#temporals.format(r.hora, 'HH:mm')}|">
+                            01/12/2026 · 18:00
+                        </time>
+                    </dd>
+                </div>
+                <div>
+                    <dt><i class="bi bi-people" aria-hidden="true"></i> Grupo</dt>
+                    <dd th:text="${r.personas == 1 ? '1 persona' : r.personas + ' personas'}">4 personas</dd>
+                </div>
+            </dl>
+            <p class="reserva-ficha-comentario" th:unless="${#strings.isEmpty(r.comentarios)}" th:text="${r.comentarios}"></p>
+            <footer class="reserva-ficha-pie" th:if="${r.estado.name() == 'PENDIENTE'}">
+                <p th:text="${delHistorial ? 'El horario solicitado ya pasó.' : 'En espera de confirmación.'}"></p>
+                <form method="post" th:action="@{/mis-reservas/{id}/cancelar(id=${r.id})}"
+                      onsubmit="return confirm('¿Cancelar esta solicitud de reserva?');">
+                    <button type="submit" class="btn btn-accion-reserva btn-accion-reserva-secundaria">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Cancelar solicitud
+                    </button>
+                </form>
+            </footer>
+        </article>
+    </div>
+</div>

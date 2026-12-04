@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Inicio')}"></head>
-<body>
+<body class="pagina-inicio">
 
 <nav th:replace="~{fragments/layout :: navbar('inicio')}"></nav>
 
 <main>
     <header class="hero portada">
         <div class="container">
-            <div class="row align-items-center gy-4 gy-lg-0">
+            <div class="row align-items-center gy-5 gy-lg-0">
                 <div class="col-lg-5">
-                    <h1 class="display-3 titulo">Sabor de casa,<br><em>tradición</em> criolla.</h1>
+                    <h1 class="titulo"><span>Sabor de casa,</span> <em>tradición criolla.</em></h1>
                     <p class="lead hero-texto">Cocina peruana con ingredientes frescos y recetas de familia.</p>
-                    <div class="d-flex flex-wrap gap-2 mt-4">
-                        <a class="btn btn-dorado" th:href="@{/menu}">Ver el menú</a>
-                        <a class="btn btn-outline-crema" th:href="@{/reservas}">Reservar una mesa</a>
+                    <div class="portada-acciones d-flex flex-wrap gap-2 mt-4">
+                        <a class="btn btn-dorado" th:href="@{/menu}">
+                            Ver el menú <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn-outline-crema" th:href="@{/reservas}">
+                            <i class="bi bi-calendar3" aria-hidden="true"></i> Reservar una mesa
+                        </a>
                     </div>
                     <p class="portada-horario mt-4 mb-0">
                         <i class="bi bi-clock me-1" aria-hidden="true"></i>
@@ -24,7 +28,7 @@
                 <div class="col-lg-7" th:if="${principal != null}">
                     <figure class="portada-foto mb-0">
                         <img th:src="@{/img/platos/{archivo}(archivo=${principal.imagen})}"
-                             th:alt="${principal.nombre}" width="352" height="352" fetchpriority="high">
+                             alt="" width="640" height="480" fetchpriority="high">
                         <figcaption th:text="${principal.nombre}">Plato criollo</figcaption>
                     </figure>
                 </div>
@@ -32,7 +36,7 @@
         </div>
     </header>
 
-    <section class="seccion seccion-beige" th:unless="${#lists.isEmpty(destacados)}" aria-labelledby="titulo-destacados">
+    <section class="seccion inicio-destacados" th:unless="${#lists.isEmpty(destacados)}" aria-labelledby="titulo-destacados">
         <div class="container">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
                 <h2 id="titulo-destacados" class="titulo mb-0">Destacados de la carta</h2>

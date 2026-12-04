@@ -118,6 +118,43 @@
             </section>
         </div>
 
+        <section class="panel-grafico panel-solicitudes" aria-labelledby="titulo-pendientes">
+            <div class="panel-solicitudes-cabecera">
+                <h2 class="titulo" id="titulo-pendientes">Próximas solicitudes pendientes</h2>
+                <a class="panel-enlace-agenda" th:href="@{/reservas/lista(estado='CONFIRMADA',desde=${hoy},hasta=${hoy})}">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i> Agenda de hoy
+                </a>
+            </div>
+            <p class="panel-solicitudes-vacio" th:if="${#lists.isEmpty(proximasPendientes)}">
+                No hay solicitudes próximas por confirmar.
+            </p>
+            <ul class="panel-solicitudes-lista list-unstyled mb-0" th:unless="${#lists.isEmpty(proximasPendientes)}">
+                <li th:each="r : ${proximasPendientes}"
+                    th:with="codigo=${'RES-' + #numbers.formatInteger(r.id, 4)}">
+                    <a class="panel-solicitud" th:href="@{/reservas/lista(q=${codigo},estado='PENDIENTE')}">
+                        <span class="panel-solicitud-persona">
+                            <strong th:text="${r.nombre}">Nombre</strong>
+                            <span th:text="${codigo}">RES-0001</span>
+                        </span>
+                        <time class="panel-solicitud-fecha" th:attr="datetime=|${r.fecha}T${r.hora}|">
+                            <i class="bi bi-calendar3" aria-hidden="true"></i>
+                            <span>
+                                <strong th:text="${#temporals.format(r.hora, 'HH:mm')}">18:00</strong>
+                                <span th:text="${#temporals.format(r.fecha, 'dd/MM/yyyy')}">01/12/2026</span>
+                            </span>
+                        </time>
+                        <span class="panel-solicitud-grupo">
+                            <i class="bi bi-people" aria-hidden="true"></i>
+                            <span th:text="${r.personas == 1 ? '1 persona' : r.personas + ' personas'}">4 personas</span>
+                        </span>
+                        <span class="panel-solicitud-accion">
+                            Revisar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
         <section class="panel-modulos" aria-labelledby="titulo-modulos">
             <h2 class="titulo" id="titulo-modulos">Gestión del restaurante</h2>
             <div class="panel-modulos-lista">

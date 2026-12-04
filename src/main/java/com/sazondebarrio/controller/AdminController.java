@@ -12,8 +12,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -45,7 +47,13 @@ public class AdminController {
 
         Map<EstadoReserva, Long> porEstado = reservas.stream()
                 .collect(Collectors.groupingBy(Reserva::getEstado, Collectors.counting()));
-        LocalDate hoy = LocalDate.now(ReservaService.ZONA_RESTAURANTE);
+        LocalDateTime ahora = LocalDateTime.now(ReservaService.ZONA_RESTAURANTE);
+        LocalDate hoy = ahora.toLocalDate();
+        List<Reserva> proximasPendientes = reservas.stream()
+                .filter(r -> r.getEstado() == EstadoReserva.PENDIENTE && !r.getFecha().atTime(r.getHora()).isBefore(ahora))
+                .sorted(Comparator.comparing(Reserva::getFecha).thenComparing(Reserva::getHora).thenComparing(Reserva::getId))
+                .limit(4)
+                .toList();
         LocalDate fin = hoy.plusDays(7);
         Map<LocalDate, Long> porDia = reservas.stream()
                 .filter(r -> r.getEstado() == EstadoReserva.CONFIRMADA)
@@ -75,6 +83,8 @@ public class AdminController {
         model.addAttribute("semanaReservas", semana);
         model.addAttribute("escalaSemana", List.of(techo, 2 * paso, paso, 0));
         model.addAttribute("confirmadasSemana", semana.stream().mapToLong(ColumnaDia::cantidad).sum());
+        model.addAttribute("proximasPendientes", proximasPendientes);
+        model.addAttribute("hoy", hoy);
 
         model.addAttribute("totalPlatos", platoRepository.count());
         model.addAttribute("totalUsuarios", usuarioRepository.count());
